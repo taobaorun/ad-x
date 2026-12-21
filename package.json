@@ -1,0 +1,20 @@
+{
+  "name": "ad-x",
+  "version": "1.0.0",
+  "description": "Read public X posts, articles, threads and profiles via FxTwitter",
+  "type": "module",
+  "license": "UNLICENSED",
+  "bin": { "ad-x": "dist/cli.js" },
+  "files": ["dist/*.js", "docs/design-docs/ad-x-cli.md"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build",
+    "binary": "node scripts/binary.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "typescript": "5.9.3"
+  }
+}

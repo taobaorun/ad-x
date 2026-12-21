@@ -1,4 +1,4 @@
-# From a batch to the next experiment · chapters 2, 10–13, 16, 18
+# From a batch to the next experiment
 
 If a user already has a verified hit, skip the batch lecture and go to F13. For numbers follow [evidence](evidence.md); read the sample text as well as the totals. Evaluate the creator against their own history. For peers, analyze each separately and transfer only a structure the creator can test with their own material.
 

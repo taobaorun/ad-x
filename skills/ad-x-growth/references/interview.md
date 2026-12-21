@@ -1,4 +1,4 @@
-# Life interview · chapters 6, 7, 16
+# Life interview
 
 **F06.** Ask one question, then stop. Use the user's last concrete phrase in the next question. When something sounds odd, pursue that thread instead of advancing the list. Don't praise, diagnose their personality or write the story for them. A voice-note transcript is fine. Let them skip any subject.
 

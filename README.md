@@ -99,11 +99,15 @@ Diagnostics use stderr. Exit codes: `0` success (including no update), `1` inter
 
 ## Optional creator coach (repository checkout)
 
-[ad-x-growth](skills/ad-x-growth/SKILL.md) is a separate agent skill based on Max Levoshin's X growth method. It is not a CLI command or part of the npm tarball. The CLI remains read-only. See the [design and evidence rules](docs/design-docs/ad-x-growth.md).
+[ad-x-growth](skills/ad-x-growth/SKILL.md) is a separate agent skill based on Max Levoshin's [How to grow on X when nobody knows you exist](https://x.com/MaximLevoshin/article/2134111191274328459). The method is bundled with the skill; no article download is required. It is not a CLI command or part of the npm tarball. The CLI remains read-only. See the [design and evidence rules](docs/design-docs/ad-x-growth.md).
 
 In Pi, start a new session in this checkout with the `.pi/skills/ad-x-growth` link available. If the checkout does not support symlinks, load the real folder with `pi --skill ./skills/ad-x-growth`. Other skill hosts can load the whole `skills/ad-x-growth/` folder, including its relative references and script. No global installation is needed.
 
+Start with `/skill:ad-x-growth`. On a first visit, choose **1** for a first idea, **2** for an account check, **3** for a specific task, or **4** for the 30-day plan. Or skip the menu: send a handle alone for a profile plus up to ten posts, a post URL for a focused critique, or a request in your own words.
+
 ```text
+/skill:ad-x-growth help
+/skill:ad-x-growth @Tom75921632
 /skill:ad-x-growth Interview me for one true story about my work. Ask one question at a time.
 /skill:ad-x-growth Diagnose @Tom75921632 from public posts. Give me one experiment.
 /skill:ad-x-growth Resume Day 15 in chat. Help me find five openings for one idea.
@@ -112,10 +116,14 @@ In Pi, start a new session in this checkout with the `.pi/skills/ad-x-growth` li
 Draft critique, interviews and day-by-day coaching work offline. Public analysis uses an installed `ad-x` or a trusted built checkout. The optional Node 22+ helper takes a single unprojected timeline; for example, from this checkout after `npm run build`:
 
 ```sh
-node dist/cli.js posts Tom75921632 --no-reposts --no-cache --limit 60 --json | node skills/ad-x-growth/scripts/review.mjs 30
+node dist/cli.js posts Tom75921632 --no-reposts --limit 60 --json | node skills/ad-x-growth/scripts/review.mjs 30
 ```
 
-It reports sample statistics and candidates for human review, not guaranteed growth. It preserves partial status (exit 5) without screening for hits. Coaching is chat-only unless you explicitly authorize a private workspace. You decide what to publish and handle all interactions yourself.
+It reports sample statistics and candidates for human review, not guaranteed growth. It preserves partial status (exit 5) without screening for hits. You decide what to publish and handle all interactions yourself.
+
+The coach uses the CLI's [local identity cache](#local-identity-cache) by default, independently of saved coaching progress. Only verified handle-to-ID mappings and verification times are cached. Profile details, posts and metrics are fetched live. Ask for a lookup without local records to use `--no-cache`.
+
+**Returning to the plan:** say “continue” or open the coach without arguments. Current chat progress comes first. You can paste a checkpoint, or explicitly save progress in a private folder. To resume across sessions without retyping the path, separately opt in to remembering that folder. The optional Node 22+ helper stores only the path and a format version at `~/.ad-x-growth/workspace.json`. This lets the coach find the latest `progress.md` when your host allows access. Say “forget the saved location” to remove only the pointer, not your records. Help, drafts and standalone account checks skip discovery.
 
 ## Develop and build
 

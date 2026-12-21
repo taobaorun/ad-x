@@ -1,4 +1,4 @@
-# Editorial desk · chapters 3, 7–10, 16, 23
+# Editorial desk
 
 For **critique**, start at F15 with the exact draft. For **creation**, find one confirmed public-safe scene, cost, result or choice first. If none, ask a single [interview question](interview.md). Offer a full draft only when expressly requested. Preserve language, uncertainty and the user's voice. If the prose sounds manufactured, ask how they'd explain it in a voice message and trim rather than replacing their rhythm.
 
@@ -35,4 +35,4 @@ Return yes / no / unknown and one short reason per check:
 4. Is there a concrete detail only this creator could supply?
 5. Can the creator stay to respond after posting? Ask if unknown; don't assume.
 
-Max's guidance: four or five yeses → ready; three → fix the opening and proceed. For fewer, coach the first bottleneck and recheck (implementation fallback). Unknown is not yes. Factual accuracy, consent and authentic voice are separate safeguards, not extra points. Never recommend publishing an unsupported claim, even with five yeses. End with the smallest useful edit, not a replacement draft.
+Four or five yeses → ready; three → fix the opening and proceed. For fewer, coach the first bottleneck and recheck (implementation fallback). Unknown is not yes. Factual accuracy, consent and authentic voice are separate safeguards, not extra points. Never recommend publishing an unsupported claim, even with five yeses. End with the smallest useful edit, not a replacement draft.

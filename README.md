@@ -97,6 +97,26 @@ An `INVALID_DATE` warning does not necessarily mean a post's publication time is
 
 Diagnostics use stderr. Exit codes: `0` success (including no update), `1` internal/I/O, `2` usage, `3` lookup or access, `4` transport/provider, `5` incomplete result with usable earlier pages, `130` interrupted. Do not treat partial results or a failed lookup as an empty account. See [the design contract](docs/design-docs/ad-x-cli.md) for details.
 
+## Optional creator coach (repository checkout)
+
+[ad-x-growth](skills/ad-x-growth/SKILL.md) is a separate agent skill based on Max Levoshin's X growth method. It is not a CLI command or part of the npm tarball. The CLI remains read-only. See the [design and evidence rules](docs/design-docs/ad-x-growth.md).
+
+In Pi, start a new session in this checkout with the `.pi/skills/ad-x-growth` link available. If the checkout does not support symlinks, load the real folder with `pi --skill ./skills/ad-x-growth`. Other skill hosts can load the whole `skills/ad-x-growth/` folder, including its relative references and script. No global installation is needed.
+
+```text
+/skill:ad-x-growth Interview me for one true story about my work. Ask one question at a time.
+/skill:ad-x-growth Diagnose @Tom75921632 from public posts. Give me one experiment.
+/skill:ad-x-growth Resume Day 15 in chat. Help me find five openings for one idea.
+```
+
+Draft critique, interviews and day-by-day coaching work offline. Public analysis uses an installed `ad-x` or a trusted built checkout. The optional Node 22+ helper takes a single unprojected timeline; for example, from this checkout after `npm run build`:
+
+```sh
+node dist/cli.js posts Tom75921632 --no-reposts --no-cache --limit 60 --json | node skills/ad-x-growth/scripts/review.mjs 30
+```
+
+It reports sample statistics and candidates for human review, not guaranteed growth. It preserves partial status (exit 5) without screening for hits. Coaching is chat-only unless you explicitly authorize a private workspace. You decide what to publish and handle all interactions yourself.
+
 ## Develop and build
 
 ```sh

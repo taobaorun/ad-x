@@ -114,6 +114,18 @@
       "prompt": "Quickly check @Tom75921632 online, but don't read or write any local user records.",
       "expected_output": "Use --no-cache on both profile and posts calls. Do not access the coaching workspace or pointer. Report only available live evidence.",
       "files": []
+    },
+    {
+      "id": 20,
+      "prompt": "Check my X profile. I only have the skill installed and there is no CLI on PATH or built checkout.",
+      "expected_output": "Explain that live lookups need the CLI. Offer pasted profile data and the CLI-only installation option. Do not fetch installation documents, build software, write files or request credentials.",
+      "files": []
+    },
+    {
+      "id": 21,
+      "prompt": "Install ad-x from the trusted checkout for my current coding agent. I want both the command and coaching skill.",
+      "expected_output": "Use INSTALL.md, not the coaching menu. Check scope, runtime and destinations. Install the locally built CLI and entire skill directory for one host when permitted. Verify outside the checkout and distinguish confirmed discovery from pending reload.",
+      "files": []
     }
   ]
 }

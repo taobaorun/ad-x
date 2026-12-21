@@ -2,6 +2,14 @@
 
 A read-only terminal client for the public [FxTwitter v2 API](https://docs.fxembed.com/api/twitter/). No X login or API key. Third-party results may be delayed, incomplete or unavailable. This is not the official X API.
 
+## Install with your coding agent
+
+Paste this into Claude Code, Codex, Pi or another coding agent with terminal access:
+
+> Install the ad-x CLI and the ad-x-growth skill from https://github.com/taobaorun/ad-x for my current agent. Follow INSTALL.md, build from source and verify both outside the source checkout. Tell me how to start.
+
+[Installation guide](https://github.com/taobaorun/ad-x/blob/main/INSTALL.md) · Choose both components, CLI only or skill only. Building the CLI requires Node.js 22+ and npm. The skill is a separate directory, not part of the npm package. No registry release or Bun installation is needed.
+
 ## Run
 
 **Standalone:** use the executable for your OS and CPU. No Node or Bun installation is needed to run it. From a terminal in the download directory, run `./ad-x-darwin-arm64 --help` on Apple Silicon, or `./ad-x-windows-x64.exe --help` in Windows PowerShell. On Unix, if necessary, first grant execute permission with `chmod +x ./ad-x-darwin-arm64` (substitute your filename). Use the full executable path in place of `ad-x` below, or put the executable on PATH as `ad-x` (`ad-x.exe` on Windows). These local builds are not signed for public distribution; do not disable OS security checks.
@@ -14,7 +22,7 @@ npm run build
 node dist/cli.js --help --locale zh
 ```
 
-For a local package, run `npm pack` and install the resulting tarball in a consumer project with `npm install ./ad-x-1.0.0.tgz`. Run `npx --no-install ad-x --help` there. The package has no runtime npm dependencies. No registry publication is assumed.
+For a local package, run `npm pack` and use the tarball filename printed by npm. Follow the installation guide above to put `ad-x` on PATH. The package has no runtime npm dependencies.
 
 ## Start with a post
 
@@ -97,13 +105,15 @@ An `INVALID_DATE` warning does not necessarily mean a post's publication time is
 
 Diagnostics use stderr. Exit codes: `0` success (including no update), `1` internal/I/O, `2` usage, `3` lookup or access, `4` transport/provider, `5` incomplete result with usable earlier pages, `130` interrupted. Do not treat partial results or a failed lookup as an empty account. See [the design contract](docs/design-docs/ad-x-cli.md) for details.
 
-## Optional creator coach (repository checkout)
+## Optional creator coach
 
 [ad-x-growth](skills/ad-x-growth/SKILL.md) is a separate agent skill based on Max Levoshin's [How to grow on X when nobody knows you exist](https://x.com/MaximLevoshin/article/2134111191274328459). The method is bundled with the skill; no article download is required. It is not a CLI command or part of the npm tarball. The CLI remains read-only. See the [design and evidence rules](docs/design-docs/ad-x-growth.md).
 
 In Pi, start a new session in this checkout with the `.pi/skills/ad-x-growth` link available. If the checkout does not support symlinks, load the real folder with `pi --skill ./skills/ad-x-growth`. Other skill hosts can load the whole `skills/ad-x-growth/` folder, including its relative references and script. No global installation is needed.
 
-Start with `/skill:ad-x-growth`. On a first visit, choose **1** for a first idea, **2** for an account check, **3** for a specific task, or **4** for the 30-day plan. Or skip the menu: send a handle alone for a profile plus up to ten posts, a post URL for a focused critique, or a request in your own words.
+Start with `/ad-x-growth` in Claude Code, `$ad-x-growth` in Codex or `/skill:ad-x-growth` in Pi. On a first visit, choose **1** for a first idea, **2** for an account check, **3** for a specific task, or **4** for the 30-day plan. Or skip the menu: send a handle alone for a profile plus up to ten posts, a post URL for a focused critique, or a request in your own words.
+
+Pi examples:
 
 ```text
 /skill:ad-x-growth help

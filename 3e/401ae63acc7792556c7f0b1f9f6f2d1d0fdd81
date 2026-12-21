@@ -1,0 +1,62 @@
+skills/ad-x-growth/references/interview.md
+  s_0edab4ef0c0ddd::t_2a58c31a2452dc 1-22
+skills/ad-x-growth/references/review.md
+  s_0edab4ef0c0ddd::t_e8b60f13da91f5 1-28
+skills/ad-x-growth/evals/evals.json
+  s_0edab4ef0c0ddd::t_4a58277d59783d 1-59
+skills/ad-x-growth/references/editorial.md
+  s_0edab4ef0c0ddd::t_4a0f8481ccae3e 1-38
+skills/ad-x-growth/references/diagnosis.md
+  s_0edab4ef0c0ddd::t_96b51927e2cb2a 1-20
+skills/ad-x-growth/SKILL.md
+  s_0edab4ef0c0ddd::t_d918aacbd33d39 25
+  s_0edab4ef0c0ddd::t_2a58e299c84547 1-24,26-47
+skills/ad-x-growth/references/days.md
+  s_0edab4ef0c0ddd::t_b7cf7f9aa73d54 1-47
+skills/ad-x-growth/templates/records.md
+  s_0edab4ef0c0ddd::t_49242e0a331a68 1-35
+skills/ad-x-growth/references/participation.md
+  s_0edab4ef0c0ddd::t_365a311cfeb067 1-11
+docs/design-docs/ad-x-growth.md
+  s_0edab4ef0c0ddd::t_df0c7c081df6ec 1-49
+skills/ad-x-growth/references/evidence.md
+  s_0edab4ef0c0ddd::t_5d752dc153354a 31
+  s_0edab4ef0c0ddd::t_be81f8a9c0d118 1-30
+README.md
+  s_0edab4ef0c0ddd::t_5ffe277518da7a 100-119
+skills/ad-x-growth/references/identity.md
+  s_0edab4ef0c0ddd::t_44d61b9e0fc34d 1-16
+skills/ad-x-growth/references/daily.md
+  s_0edab4ef0c0ddd::t_b659c9e38072de 1-20
+skills/ad-x-growth/references/starters.md
+  s_0edab4ef0c0ddd::t_5803cc6f8400f8 1-55
+skills/ad-x-growth/references/workspace.md
+  s_0edab4ef0c0ddd::t_2583026a7eb115 1-16
+test/growth.test.mjs
+  s_0edab4ef0c0ddd::t_5feb6aadcd10a2 1-26,29,35,40,45-48,53,57,60-61,64-65,70-77,79,81-82,87-90,92-94,107-111,114-117,127-129,131,133-134,136-139,148
+  s_0edab4ef0c0ddd::t_c7d2df991663c9 27-28,30-34,36-39,41-44,49-52,54-56,58-59,62-63,66-69,78,80,83-86,95-106,112-113,118-122,125-126,130,132,135,140-147
+  s_0edab4ef0c0ddd::t_f056a5b2c27233 91,123-124
+skills/ad-x-growth/scripts/review.mjs
+  s_0edab4ef0c0ddd::t_7561683ea6280c 60,65-66,73-74,104
+  s_0edab4ef0c0ddd::t_c7d2df991663c9 14-21,24,29-43,48-51,54-58,62,75,80-90,93-97,100-103,105-116,125
+  s_0edab4ef0c0ddd::t_82627be00a639a 1-13,22-23,25-28,44-47,52-53,59,61,63-64,76-79,91-92,98-99,117-124,126-131
+  s_0edab4ef0c0ddd::t_47fdd96182ba40 67-72
+.pi/skills/ad-x-growth
+  s_0edab4ef0c0ddd::t_b5db3c1b8a3433 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "3e401ae63acc7792556c7f0b1f9f6f2d1d0fdd81",
+  "prompts": {},
+  "sessions": {
+    "s_0edab4ef0c0ddd": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2960d-f1ca-70bb-a2da-a8309dc5c2c6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yuanxuan <wt150181@antgroup.com>"
+    }
+  }
+}

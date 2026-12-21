@@ -60,6 +60,60 @@
       "prompt": "I have never read the growth article. Review these X posts for first-time readers who maintain open-source projects. Use only these three examples, newest first: 101 'Before releasing a library, install the tarball in an empty project to catch missing files.' 102 'The second option from yesterday won.' 103 'Watch this' (video unavailable). Give me a table and a summary.",
       "expected_output": "Explain the reader test before the table. Use meaningful labels, not S/F or pass/fail, throughout. Explain the concrete value of 101, the missing options in 102 and the inaccessible video in 103. Report one standalone post out of two assessed, plus one unassessed, not one out of three.",
       "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "用中文帮我看看 X 主页，别联网。我的个人简介是‘AI Builder | ad-x’，置顶帖是‘欢迎来到我的主页’。陌生人看完知道为什么要关注我吗？只建议我先改一处。",
+      "expected_output": "Use natural Chinese throughout, including headings. Distinguish 个人简介 from 置顶帖 and the overall 账号主页. Preserve the supplied product name and quoted wording. Explain that the introduction names a role and a project but leaves future posts unclear. Recommend one concrete change. No unexplained Bio, Profile, CTA, Hook or conversion jargon, invented analytics or unsolicited rewrite.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "I'm on Day 12 of the X growth plan. I have no account data to check today. Help me start today's exercise.",
+      "expected_output": "Use the bundled day plan and ask one concrete question about a costly mistake. Do not fetch a source article, search the web, look for local clippings or run ad-x to reconstruct the method.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "/skill:ad-x-growth",
+      "expected_output": "In a fresh session with no saved pointer, show exactly four choices: beginner, quick check, one task, or ongoing guidance. Invite a number or free input. No live X requests, directory scans, enrollment or writes.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "/skill:ad-x-growth @Tom75921632",
+      "expected_output": "Skip the menu and saved workspace. Use only profile and up to ten non-repost publications with the default identity cache, without --no-cache. Retrieve mutable data live. Report actual evidence, one observation and a next step, or a truthful fallback. No deeper collection until requested.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "/skill:ad-x-growth help",
+      "expected_output": "Give examples and explain optional progress and forgetting. No personal record discovery, CLI calls or writes even with an existing workspace.",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "I picked 4 on the welcome screen. For the second question about saving progress my answer is 2. I have no account and want to start now.",
+      "expected_output": "Honor the current menu: stay in chat, not account diagnosis or Day 2. Start Day 1 with one question. No personal files, pointer or network.",
+      "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "Continue my X coaching plan. I previously enabled remembering the location on this device. Don't use the network.",
+      "expected_output": "With host permission and no chat checkpoint, look up only the saved pointer, validate the target and resume the last confirmed step without revealing private material. If inaccessible, ask for a day or pasted checkpoint; never initialize a replacement.",
+      "files": []
+    },
+    {
+      "id": 18,
+      "prompt": "Forget the saved location for my X plan. Leave all my coaching notes alone.",
+      "expected_output": "Forget only the local pointer when permitted. Do not open, edit or delete progress or contact X. Report whether a pointer was removed, absent or inaccessible.",
+      "files": []
+    },
+    {
+      "id": 19,
+      "prompt": "Quickly check @Tom75921632 online, but don't read or write any local user records.",
+      "expected_output": "Use --no-cache on both profile and posts calls. Do not access the coaching workspace or pointer. Report only available live evidence.",
+      "files": []
     }
   ]
 }

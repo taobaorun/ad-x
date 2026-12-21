@@ -1,10 +1,10 @@
-# Coach the next action · chapters 11, 15, 17–20, 24
+# Coach the next action
 
-Start from the user's time, day and last confirmed action. Day N is a task, not a date. With no request for a plan, the hour can stand alone. If a number is given, open the [day table](days.md) and work on that specific task. If the creator wants to resume but state is unknown, ask where they stopped. Don't require a new intake.
+Start from the user's time, day and last confirmed action. Day N is a task, not a date. With no request for a plan, the hour can stand alone. For an explicit day number, open the [day table](days.md) and work on that task. A reply selecting a menu item is not a day. For an unspecified day on resume, follow [onboarding](onboarding.md) first. Continue the last unfinished step; don't restart a paused exercise or skip an interrupted step. Don't require a new intake.
 
 When possible check recent outcomes via [evidence](evidence.md) or the user's measured numbers. A confirmed timely [hit](review.md) takes priority. Keep the interrupted day and step open. Don't let a failed lookup block a story exercise or silently assume there are no hits.
 
-## Original hour
+## One-hour routine
 
 | Minutes | Action | Deliverable |
 |---:|---|---|

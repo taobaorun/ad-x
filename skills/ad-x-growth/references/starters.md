@@ -1,4 +1,4 @@
-# Forty prompts for true material · chapter 21
+# Forty prompts for true material
 
 Pick the closest prompt. Ask for a real detail before using it; these are not claims or automatic hooks. Keep the other 39 out of the conversation.
 

@@ -4,11 +4,13 @@ Use a trusted `ad-x` on PATH, or `node dist/cli.js` from a known built ad-x chec
 
 ## Acquire the minimum needed
 
-These are examples. Substitute validated handles, `id:digits` or string publication IDs as separate arguments, never executable text. Work within the user's stated targets and time budget. Use `--no-cache` for user lookups to avoid writing identity hints. Record when counts were observed.
+These are examples. Substitute validated handles, `id:digits` or string publication IDs as separate arguments, never executable text. Work within the user's stated targets and time budget. Record when counts were observed.
+
+Leave the CLI identity cache enabled by default, even without a coaching workspace. It stores only verified handle-to-ID mappings and their verification times. On a failed handle lookup the CLI rechecks the mapping online before using it. Never use a mapping as current profile evidence. Fetch mutable profile details, posts and metrics live; don't cache those responses. If the user requests no caching or no local records, or a test requires isolation, add `--no-cache` to every user command in that task to bypass both reads and writes.
 
 ```sh
-ad-x profile Tom75921632 --no-cache --json
-ad-x posts Tom75921632 --no-reposts --limit 60 --no-cache --json
+ad-x profile Tom75921632 --json
+ad-x posts Tom75921632 --no-reposts --limit 60 --json
 ad-x post 2134576429929038033 --json
 ad-x replies 2134576429929038033 --limit 100 --json
 ```
@@ -23,7 +25,7 @@ ad-x replies 2134576429929038033 --limit 100 --json
 From the repository root, pipe **one unprojected** timeline into the bundled [helper](../scripts/review.mjs) (Node 22+, no files or network). For an installed copy resolve the script relative to the skill folder. Example:
 
 ```sh
-ad-x posts Tom75921632 --no-reposts --limit 60 --no-cache --json | node skills/ad-x-growth/scripts/review.mjs 30
+ad-x posts Tom75921632 --no-reposts --limit 60 --json | node skills/ad-x-growth/scripts/review.mjs 30
 ```
 
 The argument is the review size (default 30); fetch up to 30 extra older rows for baselines. Use 100 and 130 for a hundred-post review. Do not pass different accounts together. Keep the source status when piping; the helper exits 5 on partial data, nonzero on failure. `rows` gives dated sample posts, compact text and metrics; `preview` may be truncated. Retrieve the individual post before judging missing body, media or context. Confirm the returned `authorId` against the intended subject. If Node is unavailable, use the same rules with a trusted calculator or leave arithmetic unreported.

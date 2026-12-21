@@ -1,11 +1,11 @@
-# The original 30 days · chapter 20
+# 30-day growth plan
 
 Use the selected row, not a fresh AI-generated calendar. Follow [daily coaching](daily.md) alongside it. For any day accept direct entry, pause, resume, redo or jump. Explain missing prerequisites just in time; recover one missing input, don't reset to Day 1. Count actual reported actions, not elapsed time. At a checkpoint show the result and ask whether to continue. Do not invent skipped progress.
 
 ## Days 1–7 · Become recognizable
 
 1. Assemble the [four lines](identity.md). Ask the user to post and pin personally.
-2. Check face and bio. Ask a candid outsider what the page promises.
+2. Review the profile photo and short introduction. Ask a first-time visitor what they expect to see if they follow.
 3. Conduct the [life interview](interview.md). Invite the creator to retain their transcript privately; no automatic storage.
 4. Choose three topics, then ten one-line true stories for each. Keep blanks visible.
 5. Invite a specific group to connect. Ask each respondent a question grounded in what they wrote.

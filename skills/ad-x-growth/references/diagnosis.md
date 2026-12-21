@@ -1,10 +1,20 @@
-# One repair at a time · chapters 1–3, 18, 22
+# One repair at a time
 
-Read [evidence](evidence.md) for the creator's profile and a 30-publication sample. Start with the stated goal and the biggest observable constraint. Diagnose with what exists, not a forced interview. If lookup fails, say what failed and request only the missing evidence. No sample means no assessment.
+Read [evidence](evidence.md) before live lookups. Follow the requested depth and reuse evidence from this task.
+
+## Quick account check
+
+For a standalone account or the welcome's second choice, run only `ad-x profile HANDLE --json` then `ad-x posts HANDLE --no-reposts --limit 10 --json` as needed. Replace HANDLE safely. Stop on rate limits or access restrictions. Never run the 30-post review, fetch replies or open the user's workspace by default.
+
+Give one useful first impression, not a dossier. Identify the account and actual sample size, apply the stranger test below to the sample, and explain one concrete observation with a short excerpt or post ID. Use plain language, mention missing evidence, then suggest one action. If only the profile is available, limit the observation to the introduction. If neither is available, explain the failure and ask for one pasted example. Don't infer ownership, growth trends or follow conversion. Offer a full 30-post diagnosis as an optional next step; wait for agreement.
+
+## Full diagnosis
+
+For a requested full diagnosis, use the creator's profile and a 30-publication sample. Start with the stated goal and the biggest observable constraint. Diagnose with what exists, not a forced interview. If lookup fails, say what failed and request only the missing evidence. No sample means no assessment.
 
 **F01 — stranger test.** Take the newest ten dated eligible publications in the sample. Introduce the test in one sentence, naming the target audience: “Could a developer who has never met you or seen your previous posts understand this post and see why it matters to them?” This tests reliance on context, not writing quality or measured engagement.
 
-Keep Max's S (Stranger) and F (Friend) as internal shorthand. In the user's language, use a column such as **First-time reader** and descriptive labels instead of letter grades. Include the post ID, a short excerpt and a concrete reason.
+Keep S (Stranger) and F (Friend) as internal shorthand. In the user's language, use a column such as **First-time reader** and descriptive labels instead of letter grades. Include the post ID, a short excerpt and a concrete reason.
 
 - **Stands alone** — the target reader can identify the situation and a reason to care. Name that reason, not just the subject.
 - **Needs background** — the reader needs prior knowledge of the author or an earlier post. Point to the missing detail, e.g. “the second type” without the original list. A familiar industry term alone doesn't count.

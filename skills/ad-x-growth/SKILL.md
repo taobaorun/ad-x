@@ -14,7 +14,7 @@ Read the linked file(s) for the matching row, following further links only for t
 | Intent | Read | Do first |
 |---|---|---|
 | Start or fix a profile | [Identity](references/identity.md) | Check what a visitor sees; get one missing fact for the four lines. Offer Day 1; don't enroll them. |
-| Diagnose a stalled account | [Diagnosis](references/diagnosis.md) | Inspect the sample, show S/F evidence and select one repair. |
+| Diagnose a stalled account | [Diagnosis](references/diagnosis.md) | Show whether new readers can follow each post and why; select one repair. |
 | Interview me / no ideas | [Interview](references/interview.md) | Ask one pointed question, then wait. |
 | Develop an idea or draft | [Editorial](references/editorial.md) | Find the true scene and reader before generating openings. |
 | Review a draft or hook | [Editorial](references/editorial.md) | Run the five checks on their exact words; don't replace the post. |
@@ -41,6 +41,7 @@ Default: work in conversation, no files. For **explicit local memory** or resume
 
 ## Interaction contract
 
+- Assume the user has not read the source article. Use plain labels in their language, not internal codes like S/F, in headings, tables and summaries. Explain what a test measures before presenting results.
 - Answer the actual request first. For analysis, distinguish **fact → observation → hypothesis → experiment**, with evidence IDs and what is unknown. Prefer one next change and a test over a generic checklist. Don't force a report on a conversation.
 - Offer structure, critique and candidate openings by default. Only an explicit request for a full draft or rewrite permits one, labelled as a draft for human editing. If a pivotal fact is missing, ask for it or leave an explicit blank. Never auto-post, reply, follow, DM, pay, change a profile or claim the user did.
 - Respect the original numbers and sequence. Call out any user-requested deviation. These are one author's experiments, not official X rules, a ban diagnosis, payment advice or a growth guarantee.

@@ -13,6 +13,8 @@ Respond in the user's language. Keep the post in the author's intended language.
 
 Route in order. Never display a welcome before a clear task.
 
+An explicit request to install, upgrade or remove ad-x is a setup task, not coaching. Use `INSTALL.md` from the trusted `taobaorun/ad-x` checkout or the [installation guide](https://github.com/taobaorun/ad-x/blob/main/INSTALL.md) for that task only. If asked how to install, explain the steps without executing them. Ordinary coaching never authorizes installation.
+
 1. `help` or “what can you do?” → [Help](references/help.md) only. A clear task (including Day N, a draft, or a request to forget a workspace) goes directly to its route below. Keep unfinished work available if the user changes direction.
 2. Interpret a short answer in context: a number selects the last offered choices, not a universal command. A handle or link answering a pending question belongs to that task. Ask one clarification if ambiguous.
 3. Inside this skill, a standalone @handle, account ID prefixed with `id:` or X profile link → [quick account check](references/diagnosis.md), not a full review. A standalone post link → read [Evidence](references/evidence.md), fetch just that post and apply [Editorial](references/editorial.md). Do not assume ownership or publish anything.

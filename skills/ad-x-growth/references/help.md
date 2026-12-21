@@ -13,6 +13,6 @@ Answer in the user's language. Help alone never starts a review, retrieves a poi
 | Learn from results | “Review my last 30 posts”, “Compare these two creators” or “How could I improve this popular post?” |
 | Work through the plan | “Start Day 1”, “Pause”, “Continue”, “Redo Day 7” or “I only have 20 minutes today.” |
 
-Mention that the user can type freely, send a post link or invoke `/skill:ad-x-growth` without arguments for guidance. Public lookups use ad-x without credentials; pasted material works offline. The user publishes personally.
+Mention that the user can type freely, send a post link or launch the skill without arguments for guidance. Show the invocation for the current host only: `/ad-x-growth` in Claude Code, `$ad-x-growth` in Codex or `/skill:ad-x-growth` in Pi. If the host is unknown, use a natural-language example rather than guessing. Public lookups use ad-x without credentials; pasted material works offline. The user publishes personally.
 
 Explain briefly: chat is the default. A user can explicitly save progress in a private folder, separately opt to remember its location on this device, or say “Forget the saved location” without deleting the records. If access is unavailable, paste the last checkpoint. Don't make setup part of answering help.

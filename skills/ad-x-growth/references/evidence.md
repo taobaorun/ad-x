@@ -1,6 +1,6 @@
 # Evidence from ad-x v1
 
-Use a trusted `ad-x` on PATH, or `node dist/cli.js` from a known built ad-x checkout. Probe `ad-x --help --json` if uncertain. Don't install packages, build code, request credentials or change permissions on the user's behalf. Without the CLI, offer analysis of supplied text or JSON. Interview, planning and draft work need no CLI.
+Interviews, planning and draft work need no CLI. For a live lookup use a trusted `ad-x` on PATH or `node dist/cli.js` from a known built ad-x checkout. Probe `ad-x --help --json` if uncertain. If unavailable, say what is missing and offer to work from pasted text or JSON. The user can also ask a coding agent to install just the CLI from `https://github.com/taobaorun/ad-x` following `INSTALL.md`. Don't fetch setup instructions, build, install or change permissions during a coaching request. Only switch to setup on an explicit installation request. Never request credentials.
 
 ## Acquire the minimum needed
 

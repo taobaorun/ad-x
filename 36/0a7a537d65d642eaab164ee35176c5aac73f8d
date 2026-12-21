@@ -1,0 +1,26 @@
+skills/ad-x-growth/SKILL.md
+  s_0edab4ef0c0ddd::t_4106eb50ab32b6 17,44
+skills/ad-x-growth/references/diagnosis.md
+  s_0edab4ef0c0ddd::t_cbf30768e891f2 3,5-13,23
+docs/design-docs/ad-x-growth.md
+  s_0edab4ef0c0ddd::t_741f47f76bf65a 27,35
+  s_0edab4ef0c0ddd::t_53d36874eeef7a 36
+skills/ad-x-growth/evals/evals.json
+  s_0edab4ef0c0ddd::t_14d7691730cde6 57-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "360a7a537d65d642eaab164ee35176c5aac73f8d",
+  "prompts": {},
+  "sessions": {
+    "s_0edab4ef0c0ddd": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2960d-f1ca-70bb-a2da-a8309dc5c2c6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yuanxuan <wt150181@antgroup.com>"
+    }
+  }
+}

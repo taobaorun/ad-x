@@ -24,13 +24,15 @@ Help an independent creator decide **what to try next and how to tell whether it
 | Entry | Source chapters / frameworks | Smallest useful result |
 |---|---|---|
 | Start / identity | 1, 4, 7, 25: F01 stranger test, F04 four lines | Profile promise, missing fact or pin experiment; enter the plan only by choice. |
-| Diagnose | 1–3, 18, 22: S/F and eight source repairs | One evidenced symptom, competing explanation and single-variable ten-post test. |
+| Diagnose | 1–3, 18, 22: stranger test and eight source repairs | One evidenced symptom, competing explanation and single-variable ten-post test. |
 | Interview | 6, 16, 21: F06 life interview, F07 three topics | One follow-up at a time, a true scene, its publication boundary and a reader angle. |
 | Develop | 7–10, 21: F08 turn the chair, F09 eight hooks, F10 five openings, F11 useful list | Five competing openings and a structure grounded in one event, or requested draft. |
 | Critique | 3, 8, 16, 23: F03 send test, F15 five checks | First failing promise, one repair and a publishing choice, not an unsolicited rewrite. |
 | Distribute | 5, 14–16: F05 five reply types | Specific thread, evidence, unique contribution and a genuine question; no mass replies. |
 | Review / amplify | 2, 10–13, 16: F02 batches, F12 format, F13 V2, F14 five variants | Distinguish reach from follows, compare topic vs shape, inspect replies before a same-day V2. |
 | Coach | 17, 19, 20, 24: hour and 30 days | Work on the selected task, capture blockers, check for an urgent hit and preserve the return point. |
+
+Readers need no prior knowledge of the article. Explain the intended reader and test before the results. Keep S (Stranger) and F (Friend) internal; use localized descriptions for standalone posts, posts needing background and unavailable evidence. Exclude unassessed posts from the denominator and report them separately.
 
 The default hour is 10/15/5/20/5/5 minutes. Day-specific tasks sit on top of it; don't silently promise both will fit. The hit rule can interrupt the plan, not override the user's narrower request. A repair tests one change for ten posts; a full review grades thirty; a format hypothesis uses three matching shapes among the best five after two weeks of exploration. A stalled shape gets three fresh topics before changing shape. These are different decision windows, not interchangeable minimums.
 

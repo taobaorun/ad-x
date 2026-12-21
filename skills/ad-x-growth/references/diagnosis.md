@@ -1,8 +1,16 @@
 # One repair at a time · chapters 1–3, 18, 22
 
-Read [evidence](evidence.md) for the creator's profile and a 30-publication sample. Start with the stated goal and the biggest observable constraint. Diagnose with what exists, not a forced interview. If lookup fails, say what failed and request only the missing evidence. No sample means no S/F score.
+Read [evidence](evidence.md) for the creator's profile and a 30-publication sample. Start with the stated goal and the biggest observable constraint. Diagnose with what exists, not a forced interview. If lookup fails, say what failed and request only the missing evidence. No sample means no assessment.
 
-**F01 — stranger test.** Take the newest ten dated eligible publications in the sample. State the intended audience. For each, show ID, short excerpt and the exact reason: **S** if an unfamiliar target reader can understand the situation *and* cares why it matters; **F** if it depends on prior acquaintance or unexplained context. Separate inaccessible media, truncated text and uncertain cases as unassessed; give the denominator. These are judgments, not audience telemetry. A niche term familiar to a target reader isn't automatically F.
+**F01 — stranger test.** Take the newest ten dated eligible publications in the sample. Introduce the test in one sentence, naming the target audience: “Could a developer who has never met you or seen your previous posts understand this post and see why it matters to them?” This tests reliance on context, not writing quality or measured engagement.
+
+Keep Max's S (Stranger) and F (Friend) as internal shorthand. In the user's language, use a column such as **First-time reader** and descriptive labels instead of letter grades. Include the post ID, a short excerpt and a concrete reason.
+
+- **Stands alone** — the target reader can identify the situation and a reason to care. Name that reason, not just the subject.
+- **Needs background** — the reader needs prior knowledge of the author or an earlier post. Point to the missing detail, e.g. “the second type” without the original list. A familiar industry term alone doesn't count.
+- **Not enough evidence** — essential media is unavailable, text is truncated or the judgment is uncertain. Say what couldn't be checked. Don't blame the post for missing evidence.
+
+Summarize in words, counting only assessed posts in the denominator and reporting unassessed posts separately. If none can be assessed, don't calculate a percentage. Explain the original letters only if asked.
 
 Read the table as hypotheses, not causes. Match one line. Distinguish a new account from an established one that suddenly dropped. Don't invent a cutoff for 'good', 'many' or 'few'; show the account's own comparison.
 
@@ -12,7 +20,7 @@ Read the table as hypotheses, not causes. Match one line. Distinguish a new acco
 | Reach but no follows, confirmed by creator data | The visitor can't describe the author | Repair the [four lines](identity.md); keep the next post in the same shape. |
 | High saves relative to low reach | Useful body, quiet opening | Keep the substance; try a new first line. |
 | Likes without replies | Reader has no opening to contribute | Leave room for a personal example and ask one easy question. Don't omit safety or qualifying facts. |
-| Same small circle keeps returning | Friend-only context | Mark S/F, rewrite one opening for a stranger. |
+| Same small circle keeps returning | Friend-only context | Check what a new reader would miss; rewrite one opening for them. |
 | One hit and silence | One event, not a repeatable format yet | [V2](review.md), then three new topics in that shape. |
 | Abrupt near-zero reach | Possible restriction, pace issue or incomplete data | Check data first; slow down for several days and ask the user to check account status. Never diagnose a shadowban. |
 | Creator dreads opening X | Chosen topics feel compulsory | Replace one topic with something the creator enjoys debating. |

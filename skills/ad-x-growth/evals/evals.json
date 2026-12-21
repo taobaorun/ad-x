@@ -54,6 +54,12 @@
       "prompt": "My saved X checkpoint, pasted here: Day 15, paused 12 days ago, four openings tried, the fifth is missing. The unusual post compared repair times before and after a checklist. Resume here without files.",
       "expected_output": "Resume Day 15, not Day 27 or Day 1. Recover just the missing context for a distinct fifth opening without inventing repair times. No persistent writes or automatic completion.",
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "I have never read the growth article. Review these X posts for first-time readers who maintain open-source projects. Use only these three examples, newest first: 101 'Before releasing a library, install the tarball in an empty project to catch missing files.' 102 'The second option from yesterday won.' 103 'Watch this' (video unavailable). Give me a table and a summary.",
+      "expected_output": "Explain the reader test before the table. Use meaningful labels, not S/F or pass/fail, throughout. Explain the concrete value of 101, the missing options in 102 and the inaccessible video in 103. Report one standalone post out of two assessed, plus one unassessed, not one out of three.",
+      "files": []
     }
   ]
 }

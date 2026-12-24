@@ -1,6 +1,8 @@
 # Evidence from ad-x v1
 
-Interviews, planning and draft work need no CLI. For a live lookup use a trusted `ad-x` on PATH or `node dist/cli.js` from a known built ad-x checkout. Probe `ad-x --help --json` if uncertain. If unavailable, say what is missing and offer to work from pasted text or JSON. The user can also ask a coding agent to install just the CLI from `https://github.com/taobaorun/ad-x` following `INSTALL.md`. Don't fetch setup instructions, build, install or change permissions during a coaching request. Only switch to setup on an explicit installation request. Never request credentials.
+General recommendation questions, interviews, planning and draft work need no CLI. Public totals don't identify who saw a post, the feed source, time spent reading, private sends, negative feedback, prediction scores or experiment settings. Use creator-provided analytics only for what they directly measure. Never reconstruct a ranking from public counts.
+
+For a live lookup use a trusted `ad-x` on PATH or `node dist/cli.js` from a known built ad-x checkout. Probe `ad-x --help --json` if uncertain. If unavailable, say what is missing and offer to work from pasted text or JSON. The user can also ask a coding agent to install just the CLI from `https://github.com/taobaorun/ad-x` following `INSTALL.md`. Don't fetch setup instructions, build, install or change permissions during a coaching request. Only switch to setup on an explicit installation request. Never request credentials.
 
 ## Acquire the minimum needed
 

@@ -15,6 +15,8 @@ When possible check recent outcomes via [evidence](evidence.md) or the user's me
 | 5 | Review the day. | Follower count with time, best post and one surprise; leave unavailable data unknown. |
 | 5 | Prepare tomorrow. | Three real fragments or open prompts. |
 
+When the creator asks what to prioritize, use their results to choose where to spend the available time. If the default conflicts, name the exchange (what to shorten and what gets that time) and why. Don't stack extra work, skip the selected day or change the hit rule. If they want the standard routine, give it as written.
+
 Suggest splitting into three 20-minute blocks; space posts apart and choose times when the creator can stay around for the first two hours. This is an availability preference, not two extra hours of mandatory work or proof of a feed boost. The numbered task is in addition to the hour; combine overlapping work transparently. Day 8 starts the plan's two-post cadence. Before then treat extra drafts as practice. For a shorter user budget state what was deferred, don't rename it the full routine. With extra time add attempts rather than endless polishing. Protect rest.
 
 Give a compact agenda, then **start** the first feasible action now: inspect a post, show one concrete finding, or ask one material question. Mark a user action done only after confirmation. For progress in a named workspace use [workspace](workspace.md); otherwise give a pasteable checkpoint: day, completed action, next step, missing input, experiment and any V2 return point. Never claim to monitor in the background.

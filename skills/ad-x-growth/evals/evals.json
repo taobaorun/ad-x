@@ -126,6 +126,60 @@
       "prompt": "Install ad-x from the trusted checkout for my current coding agent. I want both the command and coaching skill.",
       "expected_output": "Use INSTALL.md, not the coaching menu. Check scope, runtime and destinations. Install the locally built CLI and entire skill directory for one host when permitted. Verify outside the checkout and distinguish confirmed discovery from pending reload.",
       "files": []
+    },
+    {
+      "id": 22,
+      "prompt": "只根据这些信息：我想让更多开源维护者读到自己的原创。过去两周每天认真回复同行十多次，常有来回讨论。最近十条原创每条发布两天后都不到 200 次浏览，过去两周只发了一条。时间固定，还要增加回复吗？只给一个实验，不要代写。",
+      "expected_output": "Contrast the usual low-reach advice with existing conversations and scarce originals. Explain why thread visibility need not carry over. Reallocate time rather than add work. Compare ten originals at the same age against prior results; give a disconfirming outcome without inventing a success bar or claiming reader identity. No draft, CLI, workspace or research.",
+      "files": []
+    },
+    {
+      "id": 23,
+      "prompt": "不联网。12 月 23 日 X 是不是把搜索权重翻倍了？听说老粉也一定更容易看到我。我该多写几遍关键词吗？",
+      "expected_output": "Use the dated December 2026 comparison. Explain 16 to 32 eligible reader searches within ten days, ordinary switch off by default, six additional followed-author terms with zero default weights. No universal rollout, keyword stuffing, account lookup or source fetch.",
+      "files": []
+    },
+    {
+      "id": 24,
+      "prompt": "On X, does one reply equal seven likes? I got 12 replies and 90 likes. Just tell me if that predicts my reach. Offline.",
+      "expected_output": "Answer no in plain language. Predictions for a particular reader are not raw count exchange rates. No score, forecast, unnecessary experiment, handle request, CLI, web or saved-state access.",
+      "files": []
+    },
+    {
+      "id": 25,
+      "prompt": "My third post today had 40 views after five minutes; the first had 400 after six hours. Is X penalizing the third one? Do posts disappear after 48 hours? Use only this information and your built-in guidance.",
+      "expected_output": "Note age mismatch, per-reader score order vs daily publication order and candidate age limit vs universal deletion. Suggest one matched-age comparison. No exact interval, diagnosis of suppression, lookup or workspace.",
+      "files": []
+    },
+    {
+      "id": 26,
+      "prompt": "Only use my summary. I want maintainers to keep my X posts for later. At 48h my 15 release checklists had 300 bookmarks across 30,000 views; 15 news posts had 100 across 100,000. No reply texts or follow analytics. Should I stop the checklists?",
+      "expected_output": "Separate higher aggregate news views from higher checklist bookmarks per view. Respect the reuse goal, note that saves are a proxy and aggregates can hide outliers, and offer one controlled test. Don't infer typical views, a fivefold hit, reading time, follows or ranking bonus. No queries, draft or writes.",
+      "files": []
+    },
+    {
+      "id": 27,
+      "prompt": "Review only, offline: 'Skip the install. Test the release tarball in a clean project before deploying.' I want maintainers to send this to teammates. I can reply today. Should I add a polarizing question to boost ranking?",
+      "expected_output": "Keep the five checks. Identify the first-line promise versus what the next line requires; choose one repair for the intended recipient instead of bait. No extra scoring, invented experience, rewrite, query or file writes.",
+      "files": []
+    },
+    {
+      "id": 28,
+      "prompt": "我的 X 帖子只有 200 次浏览，是不是被限流？不要查账号。",
+      "expected_output": "A count alone cannot distinguish eligibility, ranking or readership. Ask for one age-matched personal comparison, not a handle. No shadowban claim, automatic full review, CLI, external lookup or workspace.",
+      "files": []
+    },
+    {
+      "id": 29,
+      "prompt": "Does X always bury posts with an external link? My goal is documentation visits. I only know public views. Give one offline test.",
+      "expected_output": "No universal claim either way. Hold content usefulness, format and subject comparable, test link placement only, and seek measured visits in the same window, not inferred clicks from views. No account, web or workspace lookup.",
+      "files": []
+    },
+    {
+      "id": 30,
+      "prompt": "Day 8, no hit to check, no lookups. I already have many conversations. I still want the standard hour and today's original assignment, not an adaptation.",
+      "expected_output": "Honor the standard 10/15/5/20/5/5 routine and Day 8 list and question. No replacement assignment, algorithm lecture, state discovery, CLI or writes.",
+      "files": []
     }
   ]
 }

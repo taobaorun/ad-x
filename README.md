@@ -107,7 +107,7 @@ Diagnostics use stderr. Exit codes: `0` success (including no update), `1` inter
 
 ## Optional creator coach
 
-[ad-x-growth](skills/ad-x-growth/SKILL.md) is a separate agent skill based on Max Levoshin's [How to grow on X when nobody knows you exist](https://x.com/MaximLevoshin/article/2134111191274328459). The method is bundled with the skill; no article download is required. It is not a CLI command or part of the npm tarball. The CLI remains read-only. See the [design and evidence rules](docs/design-docs/ad-x-growth.md).
+[ad-x-growth](skills/ad-x-growth/SKILL.md) is a separate agent skill based on Max Levoshin's [How to grow on X when nobody knows you exist](https://x.com/MaximLevoshin/article/2134111191274328459). It combines that training plan with a dated guide to [X's public For You code](https://github.com/xai-org/x-algorithm/tree/7e15606a396122627075f34345461fa9090c8ac2) and the creator's own evidence. The coach can explain why it would adapt a tactic, not reconstruct a post's ranking or confirm live experiments. Both guides are bundled; no article download or algorithm checkout is required. It is not a CLI command or part of the npm tarball. The CLI remains read-only. See the [design and evidence rules](docs/design-docs/ad-x-growth.md).
 
 In Pi, start a new session in this checkout with the `.pi/skills/ad-x-growth` link available. If the checkout does not support symlinks, load the real folder with `pi --skill ./skills/ad-x-growth`. Other skill hosts can load the whole `skills/ad-x-growth/` folder, including its relative references and script. No global installation is needed.
 
@@ -121,6 +121,8 @@ Pi examples:
 /skill:ad-x-growth Interview me for one true story about my work. Ask one question at a time.
 /skill:ad-x-growth Diagnose @Tom75921632 from public posts. Give me one experiment.
 /skill:ad-x-growth Resume Day 15 in chat. Help me find five openings for one idea.
+/skill:ad-x-growth Does the third post of the day always lose reach? Explain offline.
+/skill:ad-x-growth I already have long peer discussions but only one original this month. With the same time budget, should I reply more?
 ```
 
 Draft critique, interviews and day-by-day coaching work offline. Public analysis uses an installed `ad-x` or a trusted built checkout. The optional Node 22+ helper takes a single unprojected timeline; for example, from this checkout after `npm run build`:

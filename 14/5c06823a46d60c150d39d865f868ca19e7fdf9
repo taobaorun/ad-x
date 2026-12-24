@@ -1,0 +1,71 @@
+README.md
+  s_f9864875ffc6fd::t_2c7d8d7eb6aead 110,124-125
+skills/ad-x-growth/references/participation.md
+  s_f9864875ffc6fd::t_a58aa8abbeb09f 11-13
+skills/ad-x-growth/references/onboarding.md
+  s_f9864875ffc6fd::t_27407d7dd26ae2 18,29
+skills/ad-x-growth/evals/evals.json
+  s_f9864875ffc6fd::t_8c236fb53e374f 129-182
+skills/ad-x-growth/references/editorial.md
+  s_f9864875ffc6fd::t_5f5bb6ea47dc9c 35,37
+  s_f9864875ffc6fd::t_36ab4fa968920f 5-6
+  s_f9864875ffc6fd::t_41ef5ed40a6492 32,40
+skills/ad-x-growth/references/review.md
+  s_f9864875ffc6fd::t_b8575d498dc18b 14-17
+  s_f9864875ffc6fd::t_ef814e12796ff1 6
+  s_f9864875ffc6fd::t_2b6fe7c9507576 5
+  s_f9864875ffc6fd::t_97dcf330f08a4d 28,30,32-34
+docs/design-docs/ad-x-growth.md
+  s_f9864875ffc6fd::t_1ea1acfc496b95 3,7,14,36,49-66,69,82
+skills/ad-x-growth/references/evidence.md
+  s_f9864875ffc6fd::t_9b834527c3971c 3-4
+  s_f9864875ffc6fd::t_c2295502e54f8e 5
+skills/ad-x-growth/references/diagnosis.md
+  s_f9864875ffc6fd::t_c0cdb9db77b8b3 17,19,21-22,25
+  s_f9864875ffc6fd::t_4fa6465d895640 18,20
+  s_f9864875ffc6fd::t_0c1ee3c6bc456c 11-16,23,40,53
+  s_f9864875ffc6fd::t_8f8372d50e4843 44
+  s_f9864875ffc6fd::t_44d809ab293b9e 24
+skills/ad-x-growth/references/daily.md
+  s_f9864875ffc6fd::t_28e43838152226 18-19
+skills/ad-x-growth/SKILL.md
+  s_f9864875ffc6fd::t_5a15921c7a4977 3,30,43-50,53,74
+  s_f9864875ffc6fd::t_6d067acb925c2e 31,36,52
+  s_f9864875ffc6fd::t_ee9672dc4a9bbc 51,73
+skills/ad-x-growth/references/help.md
+  s_f9864875ffc6fd::t_551ac8a8db168f 12,17
+skills/ad-x-growth/references/recommendations.md
+  s_f9864875ffc6fd::t_f3a492e03aba27 18
+  s_f9864875ffc6fd::t_25e7f1ea409d7b 3,26,28-34
+  s_f9864875ffc6fd::t_07f1367e3a8363 1-2,4-17,22-25,27
+  s_f9864875ffc6fd::t_01e3d277677b0a 19-21,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "145c06823a46d60c150d39d865f868ca19e7fdf9",
+  "prompts": {},
+  "sessions": {
+    "s_f9864875ffc6fd": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2a303-a15e-71d9-8da4-3923cd8b4049",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "taobaorun <taobaorun@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0aba0ff77ae1fb": 6,
+    "t_1e155562436071": 7,
+    "t_49b72775842977": 7,
+    "t_5228c480e06304": 7,
+    "t_5b344a6b337994": 5,
+    "t_684ec74f18123b": 6,
+    "t_68bf44da5c634b": 7,
+    "t_c4a8a0bb407df9": 6,
+    "t_cd050b17f1f7e3": 7,
+    "t_e6236c0002c8a4": 7,
+    "t_f5275492f3370a": 7
+  }
+}

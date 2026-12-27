@@ -137,6 +137,29 @@ The coach uses the CLI's [local identity cache](#local-identity-cache) by defaul
 
 **Returning to the plan:** say “continue” or open the coach without arguments. Current chat progress comes first. You can paste a checkpoint, or explicitly save progress in a private folder. To resume across sessions without retyping the path, separately opt in to remembering that folder. The optional Node 22+ helper stores only the path and a format version at `~/.ad-x-growth/workspace.json`. This lets the coach find the latest `progress.md` when your host allows access. Say “forget the saved location” to remove only the pointer, not your records. Help, drafts and standalone account checks skip discovery.
 
+## Optional illustrated breakdowns for X
+
+Use [ad-x-breakdown](skills/ad-x-breakdown/SKILL.md) with `/skill:ad-x-breakdown` in Pi in this checkout (or `pi --skill ./skills/ad-x-breakdown`). Open the [visual comparison](skills/ad-x-breakdown/assets/gallery/overview.jpg) or [offline picker](skills/ad-x-breakdown/gallery.html) to preview themes and copy a prompt. You can also ask the skill to recommend a theme. Clear requests for copy or an outline skip the menu.
+
+Choose the argument independently of the layout. The six methods cover product design, engineering, self-checks, ideas, evolution and tutorials. For example, keep the engineering approach when switching from a call diagram to a highlighted reading sheet. Numbers only select visual themes when a choice is pending.
+
+| Theme | Reading experience |
+|---|---|
+| ① `paper` | Compare options on warm ivory cards |
+| ② `mono` | Trace a diagram and check source references on black |
+| ③ `folio` | Save individual blue and gold sheets with highlighted findings |
+| ④ [`panorama`](skills/ad-x-breakdown/references/panorama.md) | Follow a sequence along a continuous path |
+
+The folder includes four complete Chinese examples and an optional offline macOS renderer (Swift and AppKit). To try the technical example from the checkout, use a fresh destination:
+
+```sh
+work=$(mktemp -d)
+swift skills/ad-x-breakdown/scripts/render.swift skills/ad-x-breakdown/templates/mono.json "$work/issue"
+open -a Preview "$work/issue/preview.jpg"
+```
+
+The example writes a draft, a cover, ten 2160 × 2700 PNG cards, a preview and an image-only ZIP. Use `templates/folio.json` instead for two 1080 × 3200 sheets starting at 01. Append `folio` to the render command to reflow an existing diagram deck as standalone long pages. Use `templates/panorama.json` for seven 1536 × 4096 panels sliced from a single `panorama.png` master in reading order. Keep the input JSON for edits. Copy the entire `skills/ad-x-breakdown/` folder for use in another project; it is independent of the default CLI and coach installation.
+
 ## Develop and build
 
 ```sh

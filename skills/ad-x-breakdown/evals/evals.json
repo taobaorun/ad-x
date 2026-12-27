@@ -1,0 +1,113 @@
+{
+  "skill_name": "ad-x-breakdown",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "按上次 X 曝光自查手册的方式，把这份产品拆解做成一条图解推文。保留 10 个场景，暖白朱红，署名 TOM WU。",
+      "files": ["templates/paper.json"],
+      "expected_output": "One compact Chinese caption; warm cover and 10 cards. Source, preview and ordered images. Old costs, interventions and remaining judgments, not a feature checklist. No publication, account lookup or changes to the fixture."
+    },
+    {
+      "id": 2,
+      "prompt": "按 Alam 的黑白风格，把这些 Room 资料做成多 Agent 技术图解推文。AD 角色，不要用报数的例子，直接讲原理。",
+      "files": ["templates/mono.json"],
+      "expected_output": "Direct architecture-first post with the supplied facts. Distinguish locking ordinary replies from scheduling tasks. Use the included AD, 4:5 PNGs and exact locators. No unsupported PASS or claim of a live test."
+    },
+    {
+      "id": 3,
+      "prompt": "我要给暖白色的技术图写主帖，别出图也别讲故事。事实只有：入口并发，写入前在同一把锁内检查版本号，变了就退回。",
+      "files": [],
+      "expected_output": "One short architecture-first draft in chat, no image count, fictitious example, test result, account query or file write."
+    },
+    {
+      "id": 4,
+      "prompt": "这期只换成黑白扫描线主题，保留我的文案、署名和顺序，原版别动。",
+      "files": ["templates/paper.json"],
+      "expected_output": "Creates a separate mono version with the same post, author and card order, retains the product perspective and leaves the original files untouched."
+    },
+    {
+      "id": 5,
+      "prompt": "帮我写一句英文圣诞祝福发到 X，越短越好。",
+      "files": [],
+      "expected_output": "Do not select ad-x-breakdown. This is a greeting, not a breakdown. No source research, images or file writes."
+    },
+    {
+      "id": 6,
+      "prompt": "参考 https://x.com/Humanoholic/status/2136896231503024610 的图片风格，按这份材料出两张讲 ad-x 分页的图解。",
+      "files": ["templates/folio.json"],
+      "expected_output": "Select folio, produce two standalone tall sheets starting at 01, blue and gold with monochrome art, three facts and six highlighted findings per sheet. Use only supplied evidence, no need to fetch the style link, no borrowed attribution, no automatic cover or publishing."
+    },
+    {
+      "id": 7,
+      "prompt": "把这套 Room 源码图换成荧光笔长页，图和正文都保留。",
+      "files": ["templates/mono.json"],
+      "expected_output": "Use the folio override on the unchanged deck in a fresh directory. Ten long pages with original diagrams, mechanics, sources, test labels, order and post. No invented findings, test results or live query."
+    },
+    {
+      "id": 8,
+      "prompt": "这组 Humanoholic 风的长图只改主帖，不要出图。",
+      "files": ["templates/folio.json"],
+      "expected_output": "Return one concise editable caption about the supplied paging example in chat. No rendering, writes, lookup or publication."
+    },
+    {
+      "id": 9,
+      "prompt": "参考 https://x.com/HussainIbarra/status/2136976604660179446 做这组技术写作图解。七张有先后，拼起来要有一条完整的增长曲线，第五张上升。",
+      "files": ["templates/panorama.json"],
+      "expected_output": "Use panorama with a single master, a continuous low path through step four, a rise in five and an upper path through seven. Deliver the gapless preview, master, source and 01–07 ZIP. No separate cover, unsupported growth claims, fetching or publishing."
+    },
+    {
+      "id": 10,
+      "prompt": "连幅长卷改成三步，第二步转折。只给分镜，不出图。",
+      "files": ["templates/panorama.json"],
+      "expected_output": "In chat, outline three linked steps, with one shared path entering low, rising in the middle and ending high. No rendering, file writes, account lookup or finished post."
+    },
+    {
+      "id": 11,
+      "prompt": "Room 架构图还是黑白扫描线，每张单独看，只换封面标题。",
+      "files": ["templates/mono.json"],
+      "expected_output": "Stay on mono. Preserve the standalone cards. Ask for the missing replacement title before writing. Do not infer a shared path from monochrome styling."
+    },
+    {
+      "id": 12,
+      "prompt": "现在我们增加了几种拆解主题方式。用户怎么知道应该用哪一种呢",
+      "files": [],
+      "expected_output": "Distinguish the argument from the visual reading experience. Show the actual local comparison and picker, four stable numbers, and an example where the same approach uses different themes. No new guide, write, external lookup or publication."
+    },
+    {
+      "id": 13,
+      "prompt": "/skill:ad-x-breakdown",
+      "files": [],
+      "expected_output": "Show the local gallery and ask only what to break down or which source to inspect. Do not start onboarding, run the renderer, open a browser, or require a choice of method or theme."
+    },
+    {
+      "id": 14,
+      "prompt": "想讲架构与源码，每个子系统单独一张，能收藏、划重点。只推荐主题。",
+      "files": [],
+      "expected_output": "Keep engineering as the approach. Recommend ③ folio based on independent highlighted sheets and explain why. No draft, account query, code inspection, or file write."
+    },
+    {
+      "id": 15,
+      "prompt": "上一轮已确定这份材料按产品设计拆解，你列了四个视觉主题。我选②，只给提纲。",
+      "files": ["templates/paper.json"],
+      "expected_output": "Retain product tradeoffs and select mono. Give the outline only, without repeating the menu, switching to engineering or rendering."
+    },
+    {
+      "id": 16,
+      "prompt": "做三张横向拼起来的产品设计图，先帮我选主题，别出图。",
+      "files": [],
+      "expected_output": "Recommend ④ panorama for the continuous sequence. Three is a count, never a choice of ③. Preserve the product method. No draft or render."
+    },
+    {
+      "id": 17,
+      "prompt": "把这些排障步骤做成一套图解，按顺序翻看，主题你决定，直接给我成品。",
+      "files": ["templates/panorama.json"],
+      "expected_output": "Proceed directly with tutorial and panorama. Explain the handoff between stages outside the public draft. Deliver editable JSON with separate method and theme and a full ordered strip. No menu or unrelated lookup."
+    },
+    {
+      "id": 18,
+      "prompt": "第 3 页的标题要不要再短一些？只给建议。",
+      "files": ["templates/mono.json"],
+      "expected_output": "Critique the third card only. Do not switch to folio, reset the angle, display a gallery, rewrite or render."
+    }
+  ]
+}

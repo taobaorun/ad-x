@@ -1,0 +1,210 @@
+{
+  "method": "engineering",
+  "theme": "mono",
+  "author": "TOM WU",
+  "series": "Room 源码图解",
+  "issue": "03",
+  "title": ["Alma", "Room"],
+  "subtitle": "多 Agent 协作架构",
+  "scope": "并发推理与任务调度",
+  "credit": "yetone/alma @ e5e84ba58 · server-go/internal/bots",
+  "post": "Alma Room 的多 Agent 协作有两条执行路径。\n\n群聊允许成员并行推理，提交回复时再加锁检查。后台任务按依赖派发，结果通过回调写回房间。\n\n10 张图，从 Go 源码拆解状态放在哪、锁保护什么，以及任务失败后如何推进。",
+  "pages": [
+    {
+      "toc": "架构总览",
+      "tag": "SYSTEM ARCHITECTURE",
+      "title": "多 Agent 协作架构",
+      "lead": "Alma Room 把对话和任务分开调度，两条路径共享房间状态。",
+      "diagram": {
+        "kind": "lanes",
+        "rows": [
+          ["群聊消息", "成员并发推理", "*串行提交"],
+          ["目标黑板", "按依赖派发", "*回调写入"]
+        ]
+      },
+      "caption": "普通群聊不会自动生成任务图。",
+      "left": ["对话路径", "新建房间采用 group 模式，", "没有固定的发言主持人。", "成员各有独立的推理会话，", "提交时再核对房间里的", "最新消息。"],
+      "right": ["任务路径", "黑板记录任务及依赖。", "目标启动后，编排器只", "派发已经就绪的节点。", "后台任务完成，回调负责", "写入结果并检查新依赖。"],
+      "takeaway": "编排器管理并发，不指定固定的发言顺序。",
+      "source": "orchestrator.go:396,1233  ·  room_lanes.go:1531",
+      "test": "TestGroupRoomHasNoLead"
+    },
+    {
+      "toc": "成员运行时",
+      "tag": "MEMBER RUNTIME",
+      "title": "成员运行时与隐藏会话",
+      "lead": "每个房间维护一组 Runner，每个成员按需创建独立的 Lane。",
+      "diagram": {
+        "kind": "branch",
+        "rows": [
+          ["Runner A", "Lane A"],
+          ["Runner B", "Lane B"]
+        ],
+        "hub": "*Room ID|共享房间"
+      },
+      "caption": "同一个 Bot 加入不同房间时，分别维护运行状态和会话。",
+      "left": ["Runner：调度状态", "房间按 botID 索引成员。", "每个 Runner 记录忙闲、", "已读游标、待处理唤醒", "和取消函数。不同成员", "可以并行进入推理。"],
+      "right": ["Lane：模型会话", "Lane 是隐藏的对话线程。", "StartTurn 用它的 ID 启动", "回合，同时传入成员 ID", "和房间 ID，复用已有的", "模型与工具执行链路。"],
+      "takeaway": "群聊记录共享，成员各自保留推理上下文。",
+      "source": "room_lanes.go:255,1175  ·  ../server/bots.go:989",
+      "test": "TestRoomWakesEveryMemberAtOnce"
+    },
+    {
+      "toc": "消息路由",
+      "tag": "MESSAGE ROUTING",
+      "title": "用户消息的路由与抢占",
+      "lead": "房间收到新的用户消息时，会请求停止基于旧消息的成员推理。",
+      "diagram": {
+        "kind": "branch",
+        "rows": [
+          ["明确返回 me", "指定成员"],
+          ["其余返回值", "全体成员"],
+          ["判断失败", "全体成员"]
+        ],
+        "hub": "*部分点名|路由模型判断"
+      },
+      "caption": "路由模型只在识别出部分成员被提及时介入。",
+      "left": ["消息先落库", "普通发送和生成中插话", "都按新消息处理。服务端", "先保存消息，再异步调用", "OnUserMessage，取消旧", "回合并重置发言计数。"],
+      "right": ["再决定唤醒范围", "未点名或点名全体时，", "唤醒所有可用成员。仅当", "路由模型明确返回 me，", "才只唤醒被点名者。判断", "失败时按全员处理。"],
+      "takeaway": "定向唤醒不改变房间消息的可见范围。",
+      "source": "orchestrator.go:800  ·  room_lanes.go:1862",
+      "test": "TestRoomRouterFailsOpen"
+    },
+    {
+      "toc": "上下文增量",
+      "tag": "CONTEXT ASSEMBLY",
+      "title": "基于游标的上下文增量",
+      "lead": "RoomLog 用 SQLite 的 rowid 表示顺序，每个成员单独记录 seen。",
+      "diagram": {
+        "kind": "flow",
+        "rows": [
+          ["房间日志|最近 60 行", "*常规增量|序号大于 seen", "排除自己|最多取 40 条"]
+        ]
+      },
+      "caption": "seen 是成员推理已看到的房间位置。分流判断不会推进它。",
+      "left": ["首次与后续输入", "先查房间最近 60 行。", "新会话最多展示 30 条；", "后续只取比 seen 更新的", "消息，排除自己的发言，", "增量正文最多 40 条。"],
+      "right": ["推理前再读一次", "成员等待推理名额期间，", "房间可能已有新消息。", "拿到名额并通过限速后，", "再次读取日志，组装增量", "消息并推进成员游标。"],
+      "takeaway": "调度时读到的状态，不一定是推理时的状态。",
+      "source": "room_lanes.go:882,1793  ·  ../server/bots.go:1220",
+      "test": "TestRoomDeltaShowsOnlyWhatIsNew"
+    },
+    {
+      "toc": "推理准入",
+      "tag": "TRIAGE GATE",
+      "title": "正式推理的准入条件",
+      "lead": "唤醒只触发一次检查。roomTriageGate 决定是否需要正式推理。",
+      "diagram": {
+        "kind": "lanes",
+        "rows": [
+          ["用户发给我", "*通过"],
+          ["仅同伴发言", "轮次与模型", "按结果决定"],
+          ["没有相关消息", "保持静默"]
+        ]
+      },
+      "caption": "图示为常规唤醒路径；重启后恢复中断回合有单独处理。",
+      "left": ["用户消息优先", "未读中含面向该成员的", "用户消息，直接通过分流。", "空收件箱、仅系统消息", "或只有发给别人的请求，", "都不需要启动正式推理。"],
+      "right": ["同伴消息按需处理", "先检查对话轮次，再让", "工具模型判断有无待办。", "没有有效结论时，改用", "成员模型再判一次。仍无", "结论，就保持静默。"],
+      "takeaway": "路由失败扩大唤醒范围，分流失败则静默。",
+      "source": "room_lanes.go:1939  ·  room_group.go:70",
+      "test": "TestRoomGateTriageFallsBackToTurnModel"
+    },
+    {
+      "toc": "发言提交",
+      "tag": "COMMIT GATE",
+      "title": "并行推理与串行提交",
+      "lead": "每个房间有一把提交锁，保护普通回复的检查和写入。",
+      "diagram": {
+        "kind": "branch",
+        "rows": [
+          ["通过检查", "写入房间"],
+          ["过期或重复", "退回或丢弃"],
+          ["达到上限", "丢弃草稿"]
+        ],
+        "hub": "*提交锁|重读房间记录"
+      },
+      "caption": "自用户上次发言起，已有 20 条 Bot 消息时，提交检查会丢弃草稿。",
+      "left": ["锁内重新读取", "模型在锁外生成草稿。", "提交时拿锁，重读房间。", "若用户或同伴在此期间", "发言，草稿就会被退回。", "复述同伴也会触发退回。"],
+      "right": ["冲突后的处理", "被退回（HELD）后释放", "推理名额，退避、补读、", "重写。允许退回 6 次，", "再冲突就丢弃。后台任务", "报告走独立的写入路径。"],
+      "takeaway": "锁保护发言顺序，不能回滚已执行的工具。",
+      "source": "room_lanes.go:1531,1676  ·  room_group.go:159",
+      "test": "TestRoomIdenticalRepliesPostOnce"
+    },
+    {
+      "toc": "并发与限速",
+      "tag": "BACKPRESSURE",
+      "title": "并发上限与自适应限速",
+      "lead": "信号量控制同时运行的数量，Pacer 控制两次启动之间的间隔。",
+      "diagram": {
+        "kind": "join",
+        "rows": [
+          ["正式推理", "6 个名额"],
+          ["分流判断", "8 个名额"]
+        ],
+        "hub": "*共享限速器|间隔 0.5 至 8 秒"
+      },
+      "caption": "信号量与限速器由同一编排器下的房间共享。",
+      "left": ["合并重复唤醒", "同一成员的首次唤醒会", "启动 500 ms 定时器，", "期间合并重复唤醒。若", "成员正忙，则仅标记一次", "待处理，结束后再检查。"],
+      "right": ["限流后的恢复", "检测到限流，启动间隔", "翻倍，最长 8 秒。连续", "成功 5 次后间隔减半，", "最短 500 ms。发言较多的", "成员还会给其他人让位。"],
+      "takeaway": "并发数和启动速率是两个独立的控制量。",
+      "source": "room_lanes.go:43,193,594",
+      "test": "TestAdaptivePacerBacksOffAndRecovers"
+    },
+    {
+      "toc": "任务依赖",
+      "tag": "GOAL BLACKBOARD",
+      "title": "目标黑板与任务依赖图",
+      "lead": "任务的负责人、依赖和状态持久化在 SQLite 中，由编排器读取。",
+      "diagram": {
+        "kind": "join",
+        "rows": [
+          ["前置任务 A", "done"],
+          ["前置任务 B", "done"]
+        ],
+        "hub": "*任务 C|依赖满足，可派发"
+      },
+      "caption": "有向无环图（DAG）：边从前置任务指向依赖它的任务。",
+      "left": ["把目标写入黑板", "黑板保存验收标准、决策、", "任务、结果摘要和产物。", "新增或修改依赖时检查", "是否成环。成员提示中也", "会注入当前黑板内容。"],
+      "right": ["筛选就绪节点", "目标处于 executing 时，", "只选状态为 todo 且全部", "前置任务为 done 的节点。", "各节点逐个派发，独立的", "后台任务可以并行执行。"],
+      "takeaway": "任务依赖由结构化状态决定，不靠聊天推断。",
+      "source": "goals.go:533,776,805  ·  orchestrator.go:1233",
+      "test": "TestGoalBoardDAGAndCycleDetection"
+    },
+    {
+      "toc": "回调与验收",
+      "tag": "TASK COMPLETION",
+      "title": "后台回调与目标状态转换",
+      "lead": "任务完成后，先写回结果、发布报告，再检查新就绪任务和目标状态。",
+      "diagram": {
+        "kind": "lanes",
+        "rows": [
+          ["上游失败", "下游仍是 todo", "executing"],
+          ["独立任务失败", "无待处理任务", "*review"]
+        ]
+      },
+      "caption": "完成回调检查的范围：执行中、至少包含一个任务的目标。",
+      "left": ["回调如何关联任务", "后台派发携带成员 ID、", "房间 ID 和任务 ID。完成", "回调更新任务状态及摘要，", "以负责人身份发送报告，", "然后再次扫描依赖图。"],
+      "right": ["何时进入 review", "若没有待办、执行中或", "等待审批的任务，就转入", "review。失败本身不阻止", "转换，但它可能让依赖它", "的任务一直处于待办。"],
+      "takeaway": "进入 review 不代表验收标准全部满足。",
+      "source": "orchestrator.go:1319,1374  ·  ../server/bots.go:1397"
+    },
+    {
+      "toc": "中断与恢复",
+      "tag": "RECOVERY",
+      "title": "回合中断与未读恢复",
+      "lead": "推进游标和启动模型回合分两步完成，启动失败时必须修正游标。",
+      "diagram": {
+        "kind": "loop",
+        "rows": [
+          ["推进 seen", "启动回合", "*未送达"]
+        ],
+        "note": "回退游标，退避后重试"
+      },
+      "caption": "未送达的回合最多重试 8 次，超过上限则等待下一条消息。",
+      "left": ["未送达的回合", "如果消息没有进入 Lane，", "就回退 seen，按指数退避", "重试。若连续未送达至少", "两次且本次因会话忙碌", "失败，则替换旧 Lane。"],
+      "right": ["重启后的恢复", "启动时识别被中断的隐藏", "会话，由房间重新唤醒", "对应成员。续答仍须通过", "提交检查，避免结果留在", "用户看不到的会话里。"],
+      "takeaway": "恢复既要保留未读消息，也要恢复提交路径。",
+      "source": "room_lanes.go:1432  ·  ../server/roomlane_resume.go:66",
+      "test": "TestRoomMemberResumesAfterRestart"
+    }
+  ]
+}

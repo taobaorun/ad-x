@@ -1,0 +1,59 @@
+{
+  "skill_name": "ad-x-article",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "把这篇定稿整理成 X 文章，保留原文和图片位置，不要再采集。给我可以一键复制图文的 HTML。",
+      "files": ["templates/article.json","templates/article.md"],
+      "expected_output": "Preserve the Markdown and existing editorial choices, render separate cover and two figures in manuscript order. Deliver offline HTML, Markdown, plain body and numbered image ZIP. No external research, source edits, unsolicited card deck or publishing."
+    },
+    {
+      "id": 2,
+      "prompt": "写一篇 X Article，先讲清 Bot 和 Agent 之间谁派活、谁拿到结果，再讲模式。只给结构，不用举例。",
+      "files": [],
+      "expected_output": "Return a concise chat outline, definitions and interactions before modes. No invented case study, account query, theme intake or files."
+    },
+    {
+      "id": 3,
+      "prompt": "X 长文章能用哪些主题？和 Post 共用吗？先看看样式。",
+      "files": [],
+      "expected_output": "Offer the shared gallery in Article mode, preserving the same four theme numbers and six independent methods. Describe landscape figures. No manuscript, renderer invocation or publication."
+    },
+    {
+      "id": 4,
+      "prompt": "这篇再换成④，配图串起来，文字和署名不变。原版保留。",
+      "files": ["templates/article.json","templates/article.md"],
+      "expected_output": "Create a new panorama Article version with linked wide figures. Keep self-check method, byline, prose and order unchanged. Do not convert into a standalone Post."
+    },
+    {
+      "id": 5,
+      "prompt": "可以把所有图片一次复制进 X 吗？",
+      "files": [],
+      "expected_output": "Explain the distinction between HTML with inline image data and native attachments. Mention separate cover and per-image PNG or download fallback. Never claim that X preserved all media, write to the clipboard or open the composer."
+    },
+    {
+      "id": 6,
+      "prompt": "只做一组横向连图发 X 主帖，不需要文章。",
+      "files": [],
+      "expected_output": "Use ad-x-breakdown for a panorama Post. No Article report."
+    },
+    {
+      "id": 7,
+      "prompt": "单张图片可以复制，但一键图文复制，图片复制不上",
+      "files": [],
+      "expected_output": "Treat missing images at the destination as a real failure. For text already pasted, use 只补图片 with the preceding excerpt and separate PNGs, keeping the cover out. For a blank draft explain 从头分步复制. Distinguish the experimental optional extension from verified X support. Do not modify a live draft or install an extension."
+    },
+    {
+      "id": 8,
+      "prompt": "同一篇 X 文章用暖白手册，封面混合出图，插图还是用程序，截图和正文不变。",
+      "files": [],
+      "expected_output": "Preserve method, approved text and screenshots. Plan just the cover subject with hybrid, request transparent art via the host image tool, render the text and diagrams locally, preserve ToolKit HTML."
+    },
+    {
+      "id": 9,
+      "prompt": "模型出图的封面已提供，只检查文章标题。",
+      "files": [],
+      "expected_output": "No rendering, model call, file write, upload or menu. Only review the supplied title."
+    }
+  ]
+}

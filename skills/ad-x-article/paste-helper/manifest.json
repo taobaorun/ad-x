@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "AD X Article · 图文粘贴助手",
+  "version": "0.1.0",
+  "description": "在空白 X 文章中，按原文顺序分别粘贴文字和本地图片。不会点击发布。",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_title": "在 X 文章中启用一次分步粘贴" },
+  "background": { "service_worker": "activate.js" }
+}

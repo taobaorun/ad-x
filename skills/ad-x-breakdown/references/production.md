@@ -4,20 +4,19 @@ The bundled JSON files are worked Chinese examples, not facts or dates to reuse.
 
 ## Common editorial metadata
 
-Keep `method` and `theme` separate. The method describes the reasoning in the source. Only the theme and layout fields affect rendering. Changing themes preserves the method, evidence, attribution and order. A matching template supplies layout only. Replacing `method` alone never rewrites the article. Keep older files without this optional field usable. See [selection](selection.md) for prompts and decision rules.
+Keep `method` and `theme` separate. The method describes the reasoning in the source. The theme, layout and renderMode fields control rendering. Changing themes preserves the method, evidence, attribution and order. A matching template supplies layout only. Replacing `method` alone never rewrites the article. Keep older files without this optional field usable. See [selection](selection.md) for prompts and decision rules.
 
 ## Local build
 
-Use Swift with AppKit on macOS. No image API, third-party packages, credentials or CLI build. PingFang SC, Songti SC, Helvetica Neue, Baskerville and Menlo are preferred system fonts; JetBrains Mono is optional. Recheck wrapping after font substitution. On another platform, still produce `issue.json` and the text draft for a later build on a Mac. Do not install tools automatically.
+Use the adjacent [shared renderer resources](../../shared/visuals.md). Set `renderMode` and follow the host image generation steps there before rendering a model or hybrid issue. Old JSON defaults to program. Use Node.js 22.15+ with dependencies installed under shared. The previous Swift entry point remains available for existing macOS program renders with shared assets.
 
 ```sh
-# SKILL = directory containing SKILL.md. WORK = a writable issue directory outside the skill.
-swift "$SKILL/scripts/render.swift" "$WORK/issue.json" "$WORK/v1"
-# Optional: preview the same content with a theme override. Do not overwrite v1.
-swift "$SKILL/scripts/render.swift" "$WORK/issue.json" "$WORK/v2" mono
+node "$SKILL/scripts/render.mjs" "$WORK/issue.json" "$WORK/v1"
+# Optional visual override for a compatible program deck
+node "$SKILL/scripts/render.mjs" "$WORK/issue.json" "$WORK/v2" mono
 ```
 
-Use a fresh version path per run. Keep issue JSON and any custom diagrams together; save a versioned copy when editing approved work. Theme changes may require shorter line breaks or a new paper cover diagram. Keep the claims and sources intact. Preview only the requested versions. On a local interactive Mac open `open -a Preview "$WORK/v1/preview.jpg"` unless the user wants files only.
+Use a fresh version path per run. Keep issue JSON and any custom diagrams together; save a versioned copy when editing approved work. Theme changes may require shorter line breaks or a new paper cover diagram. Preserve claims and sources. Review the body and regenerate model artwork if its visual theme changes. Preview only the requested versions. On a local interactive Mac you can open `open -a Preview "$WORK/v1/preview.jpg"` unless the user wants files only.
 
 ## Folio reading sheets
 

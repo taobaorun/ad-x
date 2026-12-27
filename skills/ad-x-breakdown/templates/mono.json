@@ -1,5 +1,6 @@
 {
   "method": "engineering",
+  "renderMode": "program",
   "theme": "mono",
   "author": "TOM WU",
   "series": "Room 源码图解",

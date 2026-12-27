@@ -1,5 +1,6 @@
 {
   "method": "product",
+  "renderMode": "program",
   "theme": "paper",
   "author": "TOM WU",
   "series": "Alma 产品拆解",

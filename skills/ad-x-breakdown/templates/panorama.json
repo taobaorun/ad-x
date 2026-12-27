@@ -1,5 +1,6 @@
 {
   "method": "tutorial",
+  "renderMode": "program",
   "theme": "panorama",
   "author": "TOM WU",
   "series": "技术写作 · 从排障到成文",

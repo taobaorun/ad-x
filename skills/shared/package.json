@@ -1,0 +1,13 @@
+{
+  "name": "ad-x-visuals",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "dependencies": {
+    "@betteroffice/fonts-cjk": "0.6.0",
+    "@napi-rs/canvas": "0.1.80",
+    "fflate": "0.8.2"
+  }
+}

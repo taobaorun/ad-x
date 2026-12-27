@@ -139,7 +139,7 @@ The coach uses the CLI's [local identity cache](#local-identity-cache) by defaul
 
 ## Optional illustrated breakdowns for X
 
-Use [ad-x-breakdown](skills/ad-x-breakdown/SKILL.md) with `/skill:ad-x-breakdown` in Pi in this checkout (or `pi --skill ./skills/ad-x-breakdown`). Open the [visual comparison](skills/ad-x-breakdown/assets/gallery/overview.jpg) or [offline picker](skills/ad-x-breakdown/gallery.html) to preview themes and copy a prompt. You can also ask the skill to recommend a theme. Clear requests for copy or an outline skip the menu.
+Use [ad-x-breakdown](skills/ad-x-breakdown/SKILL.md) with `/skill:ad-x-breakdown` in Pi in this checkout (or `pi --skill ./skills/ad-x-breakdown`). Open the [visual comparison](skills/shared/assets/gallery/overview.jpg) or [offline picker](skills/shared/gallery.html) to preview themes and copy a prompt. You can also ask the skill to recommend a theme. Clear requests for copy or an outline skip the menu.
 
 Choose the argument independently of the layout. The six methods cover product design, engineering, self-checks, ideas, evolution and tutorials. For example, keep the engineering approach when switching from a call diagram to a highlighted reading sheet. Numbers only select visual themes when a choice is pending.
 
@@ -150,15 +150,32 @@ Choose the argument independently of the layout. The six methods cover product d
 | ③ `folio` | Save individual blue and gold sheets with highlighted findings |
 | ④ [`panorama`](skills/ad-x-breakdown/references/panorama.md) | Follow a sequence along a continuous path |
 
-The folder includes four complete Chinese examples and an optional offline macOS renderer (Swift and AppKit). To try the technical example from the checkout, use a fresh destination:
+The third choice is `renderMode`. Use `program` for precise offline drawing, `model` for complete image-model output, or `hybrid` for generated illustrations with local text and linework. See [visual production](skills/shared/visuals.md) for the host tool workflow and `--plan`. Choosing a mode in the gallery only prepares a prompt. An explicit model request never silently falls back to program art.
+
+The shared Node Canvas renderer is independent of the read-only CLI. With Node.js 22.15+ install its locked packages once on the rendering machine. The CLI has no new runtime dependencies. To render the technical example:
 
 ```sh
 work=$(mktemp -d)
-swift skills/ad-x-breakdown/scripts/render.swift skills/ad-x-breakdown/templates/mono.json "$work/issue"
+npm ci --prefix skills/shared
+node skills/ad-x-breakdown/scripts/render.mjs skills/ad-x-breakdown/templates/mono.json "$work/issue"
 open -a Preview "$work/issue/preview.jpg"
 ```
 
-The example writes a draft, a cover, ten 2160 × 2700 PNG cards, a preview and an image-only ZIP. Use `templates/folio.json` instead for two 1080 × 3200 sheets starting at 01. Append `folio` to the render command to reflow an existing diagram deck as standalone long pages. Use `templates/panorama.json` for seven 1536 × 4096 panels sliced from a single `panorama.png` master in reading order. Keep the input JSON for edits. Copy the entire `skills/ad-x-breakdown/` folder for use in another project; it is independent of the default CLI and coach installation.
+The example writes a draft, a cover, ten 2160 × 2700 PNG cards, a preview and an image-only ZIP. Use `templates/folio.json` instead for two 1080 × 3200 sheets starting at 01. Append `folio` to the render command to reflow an existing diagram deck as standalone long pages. Use `templates/panorama.json` for seven 1536 × 4096 panels sliced from a single `panorama.png` master in reading order. Keep the input JSON for edits. Copy the consuming skill and the sibling `skills/shared/` resources together. Exclude node_modules and install on the destination machine. The Swift program renderer remains available for older macOS workflows.
+
+## X Articles
+
+Use [ad-x-article](skills/ad-x-article/SKILL.md) for an editable long-form manuscript with inline illustrations. The [shared gallery](skills/shared/gallery.html) switches between Post and Article while preserving the approach, theme and rendering mode. Post uses standalone cards. Article keeps a continuous body with a separate landscape cover. Both use the same four themes and cross-platform renderer.
+
+For Pi in this checkout, run `/skill:ad-x-article`. Use the shared package setup above and install Pandoc for Markdown conversion. Keep the two skill directories and `shared` together for the full gallery. These folders are independent of the CLI tarball. Article HTML and ToolKit integration remain self-contained.
+
+```sh
+work=$(mktemp -d)
+node skills/ad-x-article/scripts/render.mjs skills/ad-x-article/templates/article.json "$work/article"
+open "$work/article/article.html"
+```
+
+The report can copy rich text with all body images embedded in one HTML clipboard item. X may drop embedded images. Use 只补图片 to recover missing PNGs in order or 从头分步复制 to alternate text and images. The optional experimental Chrome helper attempts to split a single paste in an empty editor only after user activation and confirmation. It is not installed by the skill. The cover, title, share text, controls and navigation stay outside the body. See the [article production guide](skills/ad-x-article/references/production.md) for the Markdown and image contract. Nothing is posted to X.
 
 ## Develop and build
 

@@ -1,6 +1,10 @@
 # Helping a reader choose
 
-Default to a short reply, about 4–6 lines plus the image. Answer the choice directly. Skip process explanations, extended pros and cons, and a second summary unless requested. Show the [comparison](../assets/gallery/overview.jpg) inline where supported and link the [offline picker](../gallery.html) with paths resolved from this skill. In a text-only host give the four numbered choices and both local paths. Use absolute paths in the host’s link syntax with no padding inside the link destination. There is no need to launch a browser, generate new samples, install anything, inspect a repository or look up an account for a menu. The picker produces a prompt the user can paste. It does not send anything or save preferences.
+Default to a short reply, about 4–6 lines plus the image. Answer the choice directly. Skip process explanations, extended pros and cons, and a second summary unless requested. Show the [comparison](../../shared/assets/gallery/overview.jpg) inline where supported and link the [offline picker](../../shared/gallery.html) with paths resolved from this skill. In a text-only host give the four numbered choices and both local paths. Use absolute paths in the host’s link syntax with no padding inside the link destination. There is no need to launch a browser, generate new samples, install anything, inspect a repository or look up an account for a menu. The picker produces a prompt the user can paste. It does not send anything or save preferences.
+
+The same menu serves Posts and Articles. For an Article link `gallery.html?format=article` relative to the adjacent shared directory and show its horizontal previews in place of the Post overview. Article mode keeps one continuous manuscript and adapts each theme to a wide cover and inline illustrations. Changing the format preserves both choices.
+
+The third choice is image production. Provide the gallery’s three-way comparison for “怎么出图”. Changing the method, theme or format preserves a selected render mode. Changing render mode preserves the method, theme and format. See [image production](../../shared/visuals.md) for automatic choices, resource needs and execution. A menu is never permission to generate.
 
 ## Decide what to ask
 

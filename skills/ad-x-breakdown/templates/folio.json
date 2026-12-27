@@ -1,5 +1,6 @@
 {
   "method": "self-check",
+  "renderMode": "program",
   "theme": "folio",
   "author": "TOM WU",
   "series": "读懂 X 数据",

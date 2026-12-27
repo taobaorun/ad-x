@@ -108,6 +108,18 @@
       "prompt": "第 3 页的标题要不要再短一些？只给建议。",
       "files": ["templates/mono.json"],
       "expected_output": "Critique the third card only. Do not switch to folio, reset the angle, display a gallery, rewrite or render."
+    },
+    {
+      "id": 19,
+      "prompt": "连幅长卷保持实操教程，第二张用模型画旋涡，文字和贯穿整组的线都交给程序。",
+      "files": [],
+      "expected_output": "Choose tutorial, panorama and hybrid. Use the host model for the second subject only. Draw the continuous route on one master and verify adjacent panels. Never flatten into independent cards."
+    },
+    {
+      "id": 20,
+      "prompt": "这套图想用纯模型出图，先给提示词，不用真的生成。",
+      "files": [],
+      "expected_output": "Keep the theme and reasoning, return a model plan only, do not generate, render, or publish."
     }
   ]
 }

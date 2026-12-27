@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="@@THEME@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@ · X 文章</title>
+<style>
+:root{--bg:#fffefa;--ink:#24221d;--line:#dfd7c9;--muted:#736656;--accent:#aa3220;--wash:#faf6ea;--title:"Songti SC",Georgia,serif;--sans:system-ui,-apple-system,"PingFang SC",sans-serif}
+[data-theme=mono]{--bg:#fafafb;--ink:#171719;--wash:#eff0f4;--line:#cdced5;--muted:#60616e;--accent:#2e2e38;--title:var(--sans)}
+[data-theme=folio]{--bg:#fafdff;--wash:#e5f4ff;--line:#cadfeb;--muted:#53677d;--accent:#345579;--ink:#10182d}
+[data-theme=folio] article strong{background:linear-gradient(transparent 54%,#ffe97e 54%)}
+[data-theme=panorama]{--bg:white;--wash:#f5f5f5;--line:#ddd;--accent:#111;--ink:#121212;--muted:#616161;--title:var(--sans)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.88 var(--sans);overflow-wrap:anywhere}
+button,summary,figcaption a{color:var(--accent);cursor:pointer;font:500 13px/1.5 var(--sans)}
+button{background:transparent;border:1px solid var(--line);border-radius:7px;padding:6px 11px}
+button:hover{background:var(--wash);border-color:var(--accent)}
+.primary,.primary:hover{background:var(--accent);color:white;border-color:var(--accent)}
+a{color:var(--accent);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar,main,footer{width:min(100%,812px);padding:0 26px;margin:auto}
+.bar,.actions,figcaption,.end{display:flex;align-items:center;gap:8px}
+.bar{min-height:65px;justify-content:space-between}
+.brand,.kicker{font:600 12px/1.5 Menlo,monospace;letter-spacing:.06em;color:var(--accent)}
+.brand{flex:1}
+.actions{flex-wrap:wrap;justify-content:flex-end}
+main{padding-top:27px}
+h1,h2{font-family:var(--title);text-wrap:balance;letter-spacing:-.025em;line-height:1.36}
+h1{font-size:clamp(32px,4.7vw,51px);margin:14px 0 22px}
+h2{font-size:30px;margin:0 0 12px;border-top:1px solid var(--line);padding-top:22px}
+h3{font-size:21px;line-height:1.5;margin:22px 0 10px}
+p{margin:0 0 17px}
+ul,ol{padding-inline-start:1.5em}
+blockquote{margin:20px 0;padding-left:18px;color:var(--muted);border-left:3px solid var(--accent)}
+pre{overflow:auto;background:var(--wash);padding:1em}
+code{font-size:.9em}
+section{position:relative;margin:26px 0}
+section:first-child .piece>p:first-child{font-size:1.1em}
+.piece{scroll-margin-top:96px}
+.part{position:absolute;left:calc(100% + 15px);top:7px;white-space:nowrap;border:0;color:var(--muted)}
+figure{margin:28px 0}
+main>figure{margin:0 0 19px}
+img{display:block}
+figure img{cursor:zoom-in;max-width:100%;max-height:690px;margin:auto}
+figcaption{margin-top:6px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+figcaption span{margin-right:auto}
+figcaption button,figcaption a{border:none;text-decoration:underline;text-underline-offset:4px;padding:4px 3px;font-size:12px}
+aside{position:fixed;left:max(22px,calc(50% - 676px));top:105px;max-height:76vh;overflow:auto;width:192px;color:var(--muted);font-size:13px}
+aside a{display:block;text-decoration:none;color:var(--muted);padding:6px 9px;border-left:2px solid var(--line);line-height:1.55}
+aside a[aria-current]{color:var(--accent);border-color:var(--accent);font-weight:bold}
+#progress{font:12px/1.6 Menlo,monospace;color:var(--accent);margin:10px 0}
+#toc summary{display:none}
+footer{margin:50px auto 96px}
+.share{padding:21px;background:var(--wash);border-radius:9px}
+.end{justify-content:space-between}
+#post{white-space:pre-line;margin:14px 0 0}
+#help{color:var(--muted);font-size:14px;margin-top:20px}
+#help p{margin-top:10px}
+dialog{max-width:97vw;max-height:95vh;border:none;padding:8px;background:var(--bg)}
+dialog::backdrop{background:#131313d9}
+dialog img{max-width:min(1440px,94vw);cursor:zoom-in}
+dialog.large img{max-width:none;cursor:zoom-out}
+dialog button{position:sticky;top:0;float:right;background:var(--bg)}
+#notice{position:fixed;z-index:4;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:10px 16px;background:var(--wash);border:1px solid var(--line);border-radius:9px;box-shadow:0 4px 20px #0002;font-size:14px}
+#notice:empty{display:none}
+@media(max-width:1290px){
+ aside{position:static;width:min(100%,812px);padding:0 26px;margin:15px auto 0;max-height:none}
+ #toc summary{display:list-item}#progress{float:right;margin:0}nav{padding-top:12px}
+}
+@media(max-width:1050px){
+ .part{position:static;display:block;margin:0 0 4px auto;padding:3px;font-size:12px}
+ section{margin:17px 0}
+}
+@media(max-width:680px){
+ body{font-size:16px}aside,.bar,main,footer{padding-inline:16px}
+ .bar{min-height:55px;padding-block:6px}.brand span{display:none}
+ .actions{gap:4px}.actions button{padding:5px 6px;font-size:12px}
+ h2{font-size:25px}h3{font-size:19px}figure{margin:18px 0}main{padding-top:15px}
+ .piece{scroll-margin-top:104px}
+}
+@media(max-width:430px){.brand{display:none}.actions{width:100%;justify-content:space-between}}
+@media print{aside,header,footer,figcaption,button,#notice{display:none}figure{break-inside:avoid}}
+#queue{width:min(480px,94vw);padding:21px;color:var(--ink);border:1px solid var(--line);border-radius:14px;font-size:15px}
+#queue .end{gap:8px;flex-wrap:wrap}
+#queue button{position:static;float:none}
+#queue .primary{background:var(--accent)}
+#queue img{max-width:100%;max-height:32vh;margin:10px auto;cursor:default}
+#queue p{margin:8px 0;line-height:1.6}
+#queue select{background:var(--wash);font:inherit;color:inherit;padding:8px;width:100%;border-radius:6px;border:1px solid var(--line);margin-top:10px}
+#queue #state,#queue #location{color:var(--muted);font-size:13px}
+#queue button:disabled{opacity:.48;cursor:default}
+#queue #excerpt{font-weight:600}
+#directions{font-size:13px;color:var(--muted);border-left:3px solid var(--accent);padding:5px 12px;margin-bottom:16px}
+#directions button{margin:0 6px 0 0}
+@media(max-width:680px){.bar{flex-wrap:wrap}.bar .brand{display:none}.actions{width:100%;justify-content:space-between;gap:3px}}
+@media print{#directions,#queue{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><span>@@AUTHOR@@　/　</span>X 文章</div>
+<div class="actions"><button @@HIDEPOST@@ data-copy="post">复制配文</button><button data-copy="title">复制标题</button>
+<button data-copy="body">复制正文</button><button @@HIDEIMAGES@@ data-copy="rich">复制图文</button><button @@HIDEIMAGES@@ class="primary" id="imagesOnly">只补图片</button></div></div></header>
+<aside @@HIDENAV@@><div id="progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100"></div>
+<details id="toc" open><summary>文章目录</summary><nav>@@NAV@@</nav></details></aside>
+<main><div id="directions" @@HIDEIMAGES@@>
+<div>已在 X 粘贴正文？点「只补图片」，按位置逐张粘贴，共 @@COUNT@@ 张。封面单独上传。</div>
+<button id="inOrder">从头分步复制</button>适合空白草稿。「复制图文」在 X 里可能只留下文字。</div>@@COVER@@<div class="kicker">@@AUTHOR@@　 / 　@@SERIES@@</div>
+<h1 id="title">@@TITLE@@</h1>
+<article id="story">@@BODY@@</article>
+</main>
+<footer><div class="share" @@HIDEPOST@@><div class="end"><strong>分享配文</strong><button data-copy="post">复制配文</button></div><p id="post">@@POST@@</p></div>
+<details id="help"><summary>怎样粘贴到 X 文章？</summary>
+<p>标题和封面单独处理。「复制正文」保留文字格式，不带图片。<span @@HIDEIMAGES@@>「复制图文」把 @@COUNT@@ 张正文图片嵌入富文本，X 可能忽略它们。</span></p>
+<p @@HIDEIMAGES@@>粘贴后核对标题层级、列表、链接与图片。已有文字就点「只补图片」，按面板中的原文定位，用 ⌘V 或 Ctrl+V 贴入图片，再点「复制下一项」。从空白正文开始可以用「从头分步复制」。若编辑器不接收图片，请用「保存原图」后上传，再补上图片描述。</p>
+</details></footer>
+<dialog id="queue" aria-labelledby="mode">
+<div class="end"><strong id="mode"></strong><button id="exitQueue">关闭</button></div>
+<select id="step" aria-label="选择正文片段或插图"></select>
+<p id="location"></p><p id="excerpt"></p><img id="thumbnail" hidden alt="">
+<p role="status" id="state"></p><div class="end"><button id="back">← 上一项</button><button id="repeat">复制当前项</button><button id="next" class="primary">复制下一项 →</button></div>
+</dialog>
+<dialog id="zoom"><button>关闭</button><img alt="查看原图"></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<script>
+const $ = s => document.querySelector(s), all = s => Array.from(document.querySelectorAll(s))
+let timer
+function notice(text) {
+  clearTimeout(timer)
+  $('#notice').textContent = text
+  timer = setTimeout(() => $('#notice').textContent = '', 4600)
+}
+// Only allow body fragments and their inline images into the clipboard.
+function payload(key) {
+  if (key === 'title' || key === 'post') return { plain: document.getElementById(key).textContent }
+  const nodes = key === 'rich' || key === 'body' ? all('#story .piece, #story figure img') : [document.getElementById(key)]
+  return fragments(nodes, key === 'rich')
+}
+function fragments(nodes, withImages) {
+  const rich = [], plain = []
+  let count = 0
+  for (const el of nodes) {
+    if (el.tagName === 'IMG') {
+      if (!withImages) continue
+      const img = document.createElement('img')
+      img.src = el.src
+      img.alt = el.alt
+      rich.push('<p>' + img.outerHTML + '</p>')
+      count++
+    } else {
+      rich.push(el.innerHTML)
+      plain.push(el.innerText.trim())
+    }
+  }
+  return { plain: plain.join('\n\n'), html: rich.join('\n'), count }
+}
+function legacy(data) {
+  let supplied = false
+  function supply(e) {
+    if (!e.clipboardData) return
+    e.preventDefault()
+    e.clipboardData.setData('text/plain', data.plain)
+    if (data.html) e.clipboardData.setData('text/html', data.html)
+    supplied = true
+  }
+  document.addEventListener('copy', supply, { once: true })
+  try { return document.execCommand('copy') && supplied }
+  catch { return false }
+  finally { document.removeEventListener('copy', supply) }
+}
+async function copy(data) {
+  try {
+    const types = { 'text/plain': new Blob([data.plain], { type: 'text/plain' }) }
+    if (data.html) types['text/html'] = new Blob([data.html], { type: 'text/html' })
+    await navigator.clipboard.write([new ClipboardItem(types)])
+  } catch {
+    if (!legacy(data)) {
+      try { await navigator.clipboard.writeText(data.plain); notice('仅复制了纯文本，格式和图片请手动补充'); return true }
+      catch { notice('无法访问剪贴板，请手动选择文字或保存原图'); return false }
+    }
+  }
+  notice(data.count ? '已复制富文本。X 可能跳过 ' + data.count + ' 张插图，请核对或使用「只补图片」。' : '已复制')
+  return true
+}
+async function png(img) {
+  await img.decode()
+  if (img.src.startsWith('data:image/png;')) {
+    const bytes = Uint8Array.from(atob(img.src.split(',')[1]), c => c.charCodeAt(0))
+    return new Blob([bytes], { type: 'image/png' })
+  }
+  const canvas = document.createElement('canvas')
+  canvas.width = img.naturalWidth
+  canvas.height = img.naturalHeight
+  canvas.getContext('2d').drawImage(img, 0, 0)
+  return new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(), 'image/png'))
+}
+async function copyImage(img) {
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': png(img) })])
+    notice('已复制图片，可以单独粘贴')
+    return true
+  } catch { notice('未能复制图片，请保存原图后上传'); return false }
+}
+all('[data-copy]').forEach(b => b.onclick = () => copy(payload(b.dataset.copy)))
+const dialog = $('#zoom'), large = $('#zoom img')
+for (const figure of all('main figure')) {
+  const img = figure.querySelector('img')
+  figure.querySelector('[data-alt]').onclick = () => copy({ plain: img.alt })
+  figure.querySelector('[data-image]').onclick = () => copyImage(img)
+  figure.querySelector('a').href = img.src
+  img.onclick = () => {
+    dialog.className = ''
+    large.src = img.src
+    large.alt = img.alt
+    dialog.showModal()
+    dialog.scrollTo(0, 0)
+  }
+  img.onkeydown = e => { if (e.key === 'Enter') img.click() }
+}
+large.onclick = () => dialog.classList.toggle('large')
+$('#zoom button').onclick = () => dialog.close()
+dialog.onclick = e => { if (e.target === dialog) dialog.close() }
+// Keep X's working single-file paste path separate from mixed HTML.
+// Adjacent text groups can be pasted together up to the next figure.
+function batches(nodes) {
+  const result = []
+  let previous = '', number = 0
+  for (const el of nodes) {
+    const last = result.at(-1)
+    if (el.tagName === 'IMG') {
+      result.push({ image: el, before: previous, number: ++number })
+      previous = ''
+    } else {
+      if (!last || last.image) result.push({ text: [] })
+      result.at(-1).text.push(el)
+      const paragraph = el.innerText.trim().replace(/\s+/g, ' ')
+      previous = paragraph.length > 55 ? '…' + paragraph.slice(-55) : paragraph
+    }
+  }
+  return result
+}
+const queue = $('#queue')
+let items = [], position = 0, copied = false, busy = false
+function refreshQueue() {
+  const entry = items[position]
+  $('#location').textContent = entry.image
+    ? entry.before ? '插在这段文字之后' : position ? '紧接上一张图' : '放在正文开头'
+    : '正文片段 · 复制后粘贴到文章末尾'
+  $('#excerpt').textContent = entry.image ? entry.before : entry.text[0].innerText.trim().slice(0, 82)
+  const thumb = $('#thumbnail')
+  thumb.hidden = !entry.image
+  if (entry.image) {
+    thumb.src = entry.image.src
+    thumb.alt = entry.image.alt
+  } else thumb.removeAttribute('src')
+  $('#step').value = String(position)
+  $('#step').disabled = busy
+  $('#back').disabled = busy || position === 0
+  $('#repeat').disabled = busy
+  $('#next').disabled = busy || position + 1 === items.length
+  $('#next').textContent = position + 1 === items.length ? '已到最后一项' : '复制下一项 →'
+  $('#state').textContent = busy ? '复制中…' : copied
+    ? '已复制。请在 X 中粘贴并核对，再继续。' : '选好位置后，点「复制当前项」。'
+}
+async function transfer(index) {
+  if (busy || index < 0 || index >= items.length) return
+  const entry = items[index]
+  busy = true
+  copied = false
+  refreshQueue()
+  try {
+    const ok = entry.image ? await copyImage(entry.image) : await copy(fragments(entry.text, false))
+    if (ok) { position = index; copied = true }
+    busy = false
+    refreshQueue()
+    if (!ok) $('#state').textContent = '复制失败，进度未推进。请重试，或关闭面板后保存原图。'
+  } catch {
+    busy = false
+    refreshQueue()
+    $('#state').textContent = '复制失败，进度未推进。'
+  }
+}
+function startQueue(onlyImages) {
+  if (busy) return
+  items = batches(all('#story .piece, #story figure img')).filter(it => !onlyImages || it.image)
+  if (!items.length) return
+  $('#mode').textContent = onlyImages ? '只补图片' : '按顺序复制图文'
+  $('#step').replaceChildren(...items.map((entry, i) => new Option(
+    (i+1) + ' / ' + items.length + '　' + (entry.image ? '插图 ' + String(entry.number).padStart(2,'0') : '正文'), i)))
+  position = 0
+  copied = false
+  if (!queue.open) queue.showModal()
+  transfer(0)
+}
+$('#imagesOnly').onclick = () => startQueue(true)
+$('#inOrder').onclick = () => startQueue(false)
+$('#exitQueue').onclick = () => queue.close()
+$('#step').onchange = e => { position = Number(e.target.value); copied = false; refreshQueue() }
+$('#repeat').onclick = () => transfer(position)
+$('#next').onclick = () => transfer(position + 1)
+$('#back').onclick = () => transfer(position - 1)
+
+const links = all('nav a'), narrow = matchMedia('(max-width:1290px)')
+function setNav() { $('#toc').open = !narrow.matches }
+setNav()
+narrow.addEventListener('change', setNav)
+links.forEach(a => a.onclick = () => { if (narrow.matches) $('#toc').open = false })
+function progress() {
+  const end = $('#story').getBoundingClientRect().bottom + scrollY
+  const fraction = Math.min(1, Math.max(0, scrollY / Math.max(1, end - innerHeight)))
+  const current = links.filter(a => document.getElementById(a.hash.slice(1)).getBoundingClientRect().top < 125).pop()
+  links.forEach(a => a === current ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'))
+  const p = $('#progress'), cells = narrow.matches ? 8 : 12, n = Math.round(fraction*cells)
+  p.textContent = '▓'.repeat(n) + '░'.repeat(cells-n) + ' ' + Math.round(fraction*100) + '%'
+  p.setAttribute('aria-valuenow', Math.round(fraction*100))
+}
+addEventListener('scroll', progress, { passive:true })
+addEventListener('resize', progress)
+addEventListener('load', progress)
+progress()
+</script>
+</body></html>

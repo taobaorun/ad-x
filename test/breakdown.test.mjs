@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { resolve, sep } from 'node:path';
 
 const root = resolve('skills/ad-x-breakdown');
+const shared = resolve('skills/shared');
 const read = name => readFileSync(resolve(root, name), 'utf8');
 const example = theme => JSON.parse(read(`templates/${theme}.json`));
 const decks = ['paper', 'mono'];
@@ -15,7 +16,7 @@ test('ad-x-breakdown is portable and includes worked issues and editorial scenar
   assert.match(skill, /^---\nname: ad-x-breakdown\ndescription: .+Not for general tweet writing.+\n/);
   for (const [, link] of skill.matchAll(/\]\(([^)]+)\)/g)) {
     const target = resolve(root, link);
-    assert.ok(target.startsWith(root + sep) && existsSync(target), link);
+    assert.ok((target.startsWith(root + sep) || target.startsWith(shared + sep)) && existsSync(target), link);
   }
   const scenarios = JSON.parse(read('evals/evals.json'));
   assert.equal(scenarios.skill_name, 'ad-x-breakdown');
@@ -39,16 +40,17 @@ test('ad-x-breakdown is portable and includes worked issues and editorial scenar
 });
 
 test('the offline picker ships all theme previews separately from the editorial methods', () => {
-  const picker = read('gallery.html');
+  const picker = read('../shared/gallery.html');
   const methods = ['product', 'engineering', 'self-check', 'ideas', 'evolution', 'tutorial'];
   const themes = [...decks, 'folio', 'panorama'];
-  const options = id => [...picker.split('<select id="' + id + '">')[1].split('</select>')[0]
+  const options = id => [...picker.split('<select id="' + id + '"')[1].split('</select>')[0]
     .matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(options('method'), methods);
   assert.deepEqual(options('reading'), themes);
+  assert.deepEqual(options('renderMode'), ['program', 'model', 'hybrid']);
   assert.doesNotMatch(picker, /https?:|fetch\(|localStorage/);
-  for (const name of ['overview', ...themes, 'paper-card', 'mono-card']) {
-    const jpg = readFileSync(resolve(root, 'assets/gallery', name + '.jpg'));
+  for (const name of ['overview', ...themes, 'mode-program', 'mode-model', 'mode-hybrid', 'paper-card', 'mono-card']) {
+    const jpg = readFileSync(resolve(shared, 'assets/gallery', name + '.jpg'));
     assert.equal(jpg.readUInt16BE(0), 0xffd8, name);
     assert.equal(jpg.readUInt16BE(jpg.length - 2), 0xffd9, name);
   }
@@ -67,7 +69,7 @@ test('folio example has standalone sheets, art and sourced readings in both tone
   assert.deepEqual(issue.sheets.map(sheet => sheet.tone), ['blue', 'gold']);
   for (const sheet of issue.sheets) {
     const file = sheet.art === 'ad' ? 'ad-scan' : `folio-${sheet.art}`;
-    assert.ok(existsSync(resolve(root, 'assets', file + '.png')));
+    assert.ok(existsSync(resolve(shared, 'assets', file + '.png')));
     assert.equal(sheet.title.length, 2);
     assert.ok(sheet.lead && sheet.hook && sheet.source);
     assert.deepEqual(sheet.facts.map(pair => pair.length), [2, 2, 2]);
@@ -98,6 +100,7 @@ test('standalone renderer: all themes, switching, image-only ZIP and safe errors
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const skill = resolve(cwd, 'copied skill');
   cpSync(root, skill, { recursive: true });
+  cpSync(resolve(shared, 'assets'), resolve(cwd, 'shared/assets'), {recursive: true});
   const cli = resolve(cwd, 'render');
   execFileSync('swiftc', [resolve(skill, 'scripts/render.swift'), '-o', cli], { cwd });
   for (const track of [...decks, 'folio']) {
@@ -163,7 +166,7 @@ test('standalone renderer: all themes, switching, image-only ZIP and safe errors
   local.sheets = [local.sheets[0]];
   const sheet = local.sheets[0];
   sheet.art = 'portrait.png';
-  cpSync(resolve(skill, 'assets/folio-reader.png'), resolve(cwd, sheet.art));
+  cpSync(resolve(shared, 'assets/folio-reader.png'), resolve(cwd, sheet.art));
   const input = resolve(cwd, 'custom.json');
   const save = () => writeFileSync(input, JSON.stringify(local));
   save();

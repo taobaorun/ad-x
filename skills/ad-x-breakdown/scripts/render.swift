@@ -42,6 +42,8 @@ struct Step: Decodable {
     let pose, source, short: String?
 }
 struct Issue: Decodable {
+    let renderMode: String?
+    let artwork: ArticleArtwork?
     let steps: [Step]?
     let language: String?
     let theme, author, series, issue, post: String
@@ -66,7 +68,7 @@ guard (3...4).contains(args.count) else { fail("swift render.swift ISSUE.json NE
 let input = URL(fileURLWithPath: args[1]).standardizedFileURL
 let out = URL(fileURLWithPath: args[2]).standardizedFileURL
 let assets = URL(fileURLWithPath: #filePath).resolvingSymlinksInPath().deletingLastPathComponent()
-    .deletingLastPathComponent().appendingPathComponent("assets")
+    .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("shared/assets")
 let issue: Issue
 let deck: Deck?
 do {
@@ -74,18 +76,26 @@ do {
     issue = try JSONDecoder().decode(Issue.self, from: data)
     deck = issue.pages == nil ? nil : try JSONDecoder().decode(Deck.self, from: data)
 } catch { fail("\(error)") }
+guard issue.renderMode == nil || issue.renderMode == "program" else {
+    fail("Use node render.mjs for model and hybrid modes")
+}
 let theme = args.count == 4 ? args[3] : issue.theme
-let dark = theme == "mono"
+let dark = theme == "mono" || (issue.artwork != nil && theme == "panorama")
 let folio = theme == "folio"
 let panorama = theme == "panorama"
 let panelWidth = 768
 let height = panorama ? 2048 : (folio ? 3200 : 1350)
 let pages = issue.pages ?? []
-let count = issue.steps?.count ?? issue.sheets?.count ?? pages.count
+let count = issue.artwork?.figures.count ?? issue.steps?.count ?? issue.sheets?.count ?? pages.count
 func nonempty(_ s: String) -> Bool { !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-guard ["paper", "mono", "folio", "panorama"].contains(theme), (1...10).contains(count), nonempty(issue.post)
-else { fail("expected paper/mono/folio/panorama, 1–10 pages and a post") }
-if panorama || issue.steps != nil {
+guard ["paper", "mono", "folio", "panorama"].contains(theme)
+else { fail("expected a paper, mono, folio or panorama theme") }
+if let artwork = issue.artwork {
+    guard issue.pages == nil, issue.sheets == nil, issue.steps == nil,
+          (artwork.cover != nil || count > 0), count <= 99 else { fail("invalid article artwork") }
+} else if !(1...10).contains(count) || !nonempty(issue.post) {
+    fail("expected 1–10 pages and a post")
+} else if panorama || issue.steps != nil {
     guard ["zh", "en"].contains(issue.language ?? "zh") else { fail("panorama language must be zh or en") }
     guard panorama, issue.steps != nil, issue.pages == nil, issue.sheets == nil, count >= 2
     else { fail("panorama requires 2–10 ordered steps without pages or sheets") }
@@ -540,15 +550,18 @@ struct Journey {
   let cg: CGContext
   let stops: [Double]
   let width = panelWidth
-  init(_ cg: CGContext, _ steps: [Step]) {
+  init(_ cg: CGContext, levels: [Double]) {
     self.cg = cg
+    stops = levels.map { 1180 - 604 * $0 }
+  }
+  init(_ cg: CGContext, _ steps: [Step]) {
     var levels = [0.0]
     for step in steps {
       let level = step.to ?? levels.last!
       guard (0...1).contains(level) else { fail("step.to must be in 0...1") }
       levels.append(level)
     }
-    stops = levels.map { 1180 - 604 * $0 }
+    self.init(cg, levels: levels)
   }
   func ground(_ i: Int, _ x: Double) -> Double {
     let t = max(0, min(1, (x - 48) / 672))
@@ -874,7 +887,111 @@ func raster(_ w: Int, _ h: Int, _ scale: Int = 1, draw: () -> Void) -> NSBitmapI
   NSGraphicsContext.restoreGraphicsState()
   return rep
 }
+// Articles use the same palette, typography, diagram grammar and path geometry
+// as posts. Their illustrations are redrawn on landscape canvases.
+struct ArticleArtwork: Decodable {
+    struct Cover: Decodable {
+        let title: [String]
+        let subtitle: String
+        let labels: [String]?
+    }
+    struct Figure: Decodable {
+        let title, caption: String
+        let diagram: Diagram
+    }
+    let cover: Cover?
+    let figures: [Figure]
+}
+func articleCover(_ cover: ArticleArtwork.Cover) {
+    guard cover.title.count == 2 else { fail("expected two cover title lines") }
+    let paper = Paper(nil, 1)
+    box(0, 0, 1080, 432, folio ? paper.base : bg)
+    text(issue.author, 60, 50, 446, 27, bold, ink)
+    end(issue.series, 1020, 50, 465, 26, regular, accent)
+    line(60, 88, 1020, 88, rule, 1.5)
+    let width = cover.labels == nil && !dark && !folio ? 950 : 592
+    for j in 0...1 {
+        text(cover.title[j], 56, 157 + j * 96, width, 81, display, j == 0 ? ink : accent, 0, 37)
+    }
+    if panorama {
+        let cg = NSGraphicsContext.current!.cgContext
+        let frames = ["tree", "vortex", "roots"].map { name in
+            Step(scene: name, lead: "", action: "", title: [], points: [], to: name == "vortex" ? 1 : nil,
+                 walkerX: nil, pose: nil, source: nil, short: nil)
+        }
+        cg.saveGState()
+        cg.translateBy(x: 652, y: CGFloat(height - 78))
+        cg.scaleBy(x: 0.16, y: 0.16)
+        cg.translateBy(x: 0, y: -CGFloat(height))
+        Journey(cg, frames).draw(frames)
+        cg.restoreGState()
+    } else if dark || folio {
+        let portrait = folio ? NSImage(contentsOf: assets.appendingPathComponent("folio-reader.png")) : ad
+        guard let portrait else { fail("missing cover portrait") }
+        let crop = NSRect(x: 0, y: portrait.size.height * 0.31, width: portrait.size.width, height: portrait.size.height * 0.69)
+        let w = Int(crop.width / crop.height * 229)
+        portrait.draw(in: bounds(845-w/2, 99, w, 229), from: crop, operation: folio ? .multiply : .sourceOver, fraction: 1)
+    } else if let labels = cover.labels {
+        guard labels.count == 3 else { fail("expected three short cover labels") }
+        line(688, 145, 688, 277, muted)
+        line(645, 211, 688, 211, muted)
+        for (j, label) in labels.enumerated() {
+            let y = 145 + j * 66
+            arrow(688, y, 753, y, muted)
+            node(label, 767, y, 239, 52)
+        }
+    }
+    line(60, 329, 1020, 329, rule, 1.5)
+    if folio { mark(cover.subtitle, 66, 375, 942, 35, 25) }
+    else { text(cover.subtitle, 61, 375, 960, 34, regular, ink) }
+}
+
+func articleFigure(_ f: ArticleArtwork.Figure, _ i: Int) {
+    let paper = Paper(nil, i)
+    box(0, 0, 1080, 570, folio ? paper.base : bg)
+    text(num(i), 59, 67, 88, 52, number, folio ? paper.digit : accent)
+    text(f.title, 155, 67, 862, 50, display, ink, 0, 34)
+    line(60, 121, 1020, 121, rule, 2)
+    diagram(f.diagram, panorama ? 280 : 296)
+    if panorama {
+        // Carry the progress line through the article illustrations in reading order.
+        let cg = NSGraphicsContext.current!.cgContext
+        let route = Journey(cg, levels: (0...count).map { Double($0) / Double(count) })
+        // Map every segment into the same 36-point band.
+        let points = (0...192).map { j -> CGPoint in
+            let x = Double(j * 4)
+            return CGPoint(x: x * 1080 / 768, y: Double(height - 477) + 36 * (1180 - route.ground(i-1,x)) / 604)
+        }
+        route.poly(points, 2.5, 1, glow: true)
+        let position = points[148]
+        cg.saveGState()
+        cg.translateBy(x: position.x, y: position.y)
+        cg.scaleBy(x: 0.44, y: -0.44)
+        route.walker(0, 0, i == count ? "stand" : "walk")
+        cg.restoreGState()
+    } else { line(60, 468, 1020, 468, rule, 1.5) }
+    if folio { mark(f.caption, 66, 518, 940, 33, 24) }
+    else { center(f.caption, 540, 520, 952, 32, regular, ink, 24) }
+}
+func renderArticle(_ art: ArticleArtwork) throws {
+    var images: [(String, Data)] = []
+    for i in 0...art.figures.count {
+        if i == 0 && art.cover == nil { continue }
+        context = "article artwork " + num(i)
+        let h = i == 0 ? 432 : 570
+        let rep = raster(1080, h, 2) {
+            NSGraphicsContext.current!.cgContext.translateBy(x: 0, y: CGFloat(h - height))
+            if i == 0 { articleCover(art.cover!) } else { articleFigure(art.figures[i-1], i) }
+        }
+        guard let png = rep.representation(using: .png, properties: [:]) else { fail("PNG encoding failed") }
+        images.append((num(i) + ".png", png))
+    }
+    try fm.createDirectory(at: out, withIntermediateDirectories: true)
+    for (name, png) in images { try png.write(to: out.appendingPathComponent(name)) }
+}
+
 func render() throws {
+  if let art = issue.artwork { return try renderArticle(art) }
   // Validate the entire layout before touching the output directory.
   let canvas = issue.steps.map(wideCanvas)
   let master = canvas?.cgImage

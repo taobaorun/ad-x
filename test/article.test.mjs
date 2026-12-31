@@ -9,7 +9,7 @@ import { runInNewContext } from 'node:vm';
 const root = resolve('skills/ad-x-article');
 const script = join(root, 'scripts/render.mjs');
 const read = file => readFileSync(file, 'utf8');
-const themes = ['paper', 'mono', 'folio', 'panorama'];
+const themes = ['paper', 'mono', 'folio', 'panorama', 'ribbon'];
 const hasPandoc = spawnSync('pandoc', ['--version']).status === 0;
 const hasZip = spawnSync('zip', ['-v']).status === 0;
 function workspace(t) {
@@ -109,7 +109,7 @@ test('invalid manuscripts and unsafe links or media leave no partial report', { 
   }
 });
 
-test('one article renders all four shared themes without changing the manuscript', {
+test('one article renders all shared themes without changing the manuscript', {
   skip: process.env.AD_X_BREAKDOWN_RENDER !== '1' || !hasPandoc,
 }, t => {
   const cwd = workspace(t);
@@ -127,7 +127,7 @@ test('one article renders all four shared themes without changing the manuscript
       if (name==='00.png') covers.add(bytes.toString('base64'));
     }
   }
-  assert.equal(covers.size, 4);
+  assert.equal(covers.size, themes.length);
 });
 
 test('X paste batches join adjacent text, keep every image and locate the preceding text', () => {

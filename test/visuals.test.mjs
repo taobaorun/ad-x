@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } 
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { plan, postSlots, inputs, modeOf } from '../skills/shared/renderer/modes.mjs';
+import { plan, articleSlots, postSlots, inputs, modeOf } from '../skills/shared/renderer/modes.mjs';
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const example = (theme) => read('skills/ad-x-breakdown/templates/' + theme + '.json');
@@ -28,7 +28,7 @@ const run = (cli, dir, spec, out) => {
 };
 
 test('prompt planning honors independent mode and slots without exposing working notes', () => {
-  for (const theme of ['mono', 'paper', 'panorama', 'folio']) {
+  for (const theme of ['mono', 'paper', 'panorama', 'folio', 'ribbon']) {
     const spec = example(theme);
     (spec.steps ?? spec.sheets ?? spec.pages)[0].evidence = 'do-not-share';
     const slots = postSlots(spec);
@@ -142,4 +142,63 @@ test('Article modes share the same HTML body, copy controls and original local m
     assert.deepEqual(readFileSync(join(dir, out, 'images/02.png')), readFileSync(join(dir, 'reader.png')));
   }
   assert.deepEqual(readFileSync(join(dir, 'mixed/body.txt')), readFileSync(join(dir, 'model/body.txt')));
+});
+
+test('ribbon uses a quiet cover and outward-facing figure in both formats', () => {
+  const deck = example('ribbon');
+  const article = read('skills/ad-x-article/templates/article.json');
+  article.theme = 'ribbon';
+  const formats = [
+    [deck, postSlots(deck)],
+    [article, articleSlots(article, ['gap', 'save'])],
+  ];
+  for (const [spec, slots] of formats) {
+    assert.equal(slots[0].key, 'cover');
+    const jobs = plan({ ...spec, renderMode: 'model' }, slots);
+    assert.match(jobs[0].prompt, /Standing quietly.*facing right/);
+    assert.ok(jobs.slice(1).every(job => /Seated facing right.*outer margin/.test(job.prompt)));
+    const [art] = plan({ ...spec, renderMode: 'hybrid' }, slots);
+    assert.match(art.prompt, /Leave out the character/);
+    assert.equal(art.transparent, true);
+  }
+  assert.doesNotMatch(JSON.stringify(formats[0][1][0].data), /"index"|"hero"/);
+  assert.throws(() => postSlots({ ...example('folio'), theme: 'ribbon' }), /compatible layout/);
+  assert.throws(() => postSlots({ ...example('panorama'), theme: 'ribbon' }), /compatible layout/);
+});
+
+test('ribbon draws illustrated and ordinary pages, preserves the seated pose and validates the icon list', native, async (t) => {
+  const dir = work(t);
+  const spec = example('ribbon');
+  run(post, dir, spec, 'deck');
+  const { bitmap } = await import('../skills/shared/renderer/canvas.mjs');
+  const { createRequire } = await import('node:module');
+  const { createCanvas } = createRequire(resolve('skills/shared/package.json'))('@napi-rs/canvas');
+  const ctx = createCanvas(1080, 1350).getContext('2d');
+  function coverage(x, y, w, h, color) {
+    const { data } = ctx.getImageData(x, y, w, h);
+    let count = 0;
+    for (let k = 0; k < data.length; k += 4)
+      if (color(data[k], data[k + 1], data[k + 2])) count++;
+    return count / (w * h);
+  }
+  const ink = r => r < 80;
+  const red = (r, g, b) => r > 145 && g < 120 && b < 95;
+  for (const [i, key] of ['00', '01', '02'].entries()) {
+    const image = await bitmap(join(dir, 'deck/images', key + '.png'));
+    assert.deepEqual([image.width, image.height], [2160, 2700]);
+    ctx.drawImage(image, 0, 0, 1080, 1350);
+    if (!i) {
+      assert.ok(coverage(310, 740, 100, 100, ink) > 0.7, 'cover figure');
+      assert.ok(coverage(120, 842, 200, 75, red) > 0.15, 'ribbon trailing left');
+    } else {
+      assert.ok(coverage(936, 51, 60, 60, ink) > 0.8, 'seated figure at upper right');
+      assert.ok(coverage(765, 100, 155, 55, red) > 0.3, 'ribbon behind the seated figure');
+      assert.ok(coverage(1035, 228, 32, 12, ink) > 0.2, 'outer foot beyond the ledge');
+      assert.ok(coverage(1020, 245, 26, 14, ink) > 0.2, 'second foot beyond the ledge');
+      assert.equal(coverage(1072, 195, 8, 70, ink), 0, 'feet clear the edge of the canvas');
+    }
+  }
+  spec.pages[0].diagram.icons[0][0] = 'unknown';
+  assert.throws(() => run(post, dir, spec, 'invalid'), /Invalid ribbon lane/);
+  assert.ok(!existsSync(join(dir, 'invalid')));
 });

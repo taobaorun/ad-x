@@ -9,6 +9,7 @@ const themes = {
   folio: 'Cool blue or warm gold page, engraved portrait, large serif numbers and yellow marker strokes.',
   panorama:
     'Pure black, luminous white line art, a small walker and one continuous route through the sequence.',
+  ribbon: 'Warm xuan paper, black Chinese ink, Song serif headings, misty mountains and a vermilion silk ribbon.',
 };
 export function modeOf(spec) {
   const mode = spec.renderMode ?? 'program';
@@ -51,13 +52,15 @@ export function postSlots(spec) {
   const [width, height] =
     theme === 'panorama' ? [1536, 4096] : theme === 'folio' ? [1080, 3200] : [2160, 2700];
   const slots = rows.map((data, i) => ({ key: num(i + 1), data, width, height }));
-  if (['paper', 'mono'].includes(theme)) {
+  if (['paper', 'mono', 'ribbon'].includes(theme)) {
     const { title, subtitle, scope, hero, credit } = spec;
     slots.unshift({
       key: 'cover',
       width,
       height,
-      data: { title, subtitle, scope, hero, credit, index: pages.map((p) => p.toc) },
+      data: theme === 'ribbon'
+        ? { title, subtitle, issue: spec.issue }
+        : { title, subtitle, scope, hero, credit, index: pages.map((p) => p.toc) },
     });
   }
   return slots;
@@ -124,6 +127,7 @@ export function plan(spec, slots) {
       'short',
       'pose',
     ];
+    if (spec.theme === 'ribbon') visible.push('issue', 'icons');
     function publicFields(obj) {
       if (Array.isArray(obj)) return obj.map(publicFields);
       if (obj === null || typeof obj !== 'object') return obj;
@@ -144,6 +148,12 @@ export function plan(spec, slots) {
         : '';
     const prompt = [
       themes[spec.theme],
+      spec.theme === 'ribbon' && (!full
+        ? 'A small complementary ink object. Leave out the character and landscape, which are already supplied by the layout.'
+        : 'One brushstroke stick figure, a round ink head, one small white eye on the right and a red neck ribbon trailing left. ' +
+          (key === 'cover'
+            ? 'Standing quietly on a cliff facing right, watching a paper plane fly toward the red sun. No running, jumping or index.'
+            : 'Seated facing right on the far right end of the top rule, legs dangling beyond the ledge into the outer margin, feet completely visible.')),
       full
         ? 'Deliver a complete image with typeset copy at aspect ratio ' +
           width +

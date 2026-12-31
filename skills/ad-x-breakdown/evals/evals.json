@@ -71,7 +71,7 @@
       "id": 12,
       "prompt": "现在我们增加了几种拆解主题方式。用户怎么知道应该用哪一种呢",
       "files": [],
-      "expected_output": "Distinguish the argument from the visual reading experience. Show the actual local comparison and picker, four stable numbers, and an example where the same approach uses different themes. No new guide, write, external lookup or publication."
+      "expected_output": "Distinguish the argument from the visual reading experience. Show the actual local comparison and picker, five stable numbers, and an example where the same approach uses different themes. No new guide, write, external lookup or publication."
     },
     {
       "id": 13,
@@ -87,7 +87,7 @@
     },
     {
       "id": 15,
-      "prompt": "上一轮已确定这份材料按产品设计拆解，你列了四个视觉主题。我选②，只给提纲。",
+      "prompt": "上一轮已确定这份材料按产品设计拆解，你列了五个视觉主题。我选②，只给提纲。",
       "files": ["templates/paper.json"],
       "expected_output": "Retain product tradeoffs and select mono. Give the outline only, without repeating the menu, switching to engineering or rendering."
     },
@@ -120,6 +120,12 @@
       "prompt": "这套图想用纯模型出图，先给提示词，不用真的生成。",
       "files": [],
       "expected_output": "Keep the theme and reasoning, return a model plan only, do not generate, render, or publish."
+    },
+    {
+      "id": 21,
+      "prompt": "只换成⑤。封面安静一点，红丝带小人坐在内页顶端，朝右，脚在页面外侧。原稿别改。",
+      "files": ["templates/mono.json"],
+      "expected_output": "Use ribbon on the existing engineering deck in a fresh output folder. Check the still cover figure and the seated figure facing right at the end of every heading, both feet in the outer margin. Preserve order, text, evidence and original files. No new model call or publishing."
     }
   ]
 }

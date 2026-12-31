@@ -42,14 +42,14 @@ test('ad-x-breakdown is portable and includes worked issues and editorial scenar
 test('the offline picker ships all theme previews separately from the editorial methods', () => {
   const picker = read('../shared/gallery.html');
   const methods = ['product', 'engineering', 'self-check', 'ideas', 'evolution', 'tutorial'];
-  const themes = [...decks, 'folio', 'panorama'];
+  const themes = [...decks, 'folio', 'panorama', 'ribbon'];
   const options = id => [...picker.split('<select id="' + id + '"')[1].split('</select>')[0]
     .matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(options('method'), methods);
   assert.deepEqual(options('reading'), themes);
   assert.deepEqual(options('renderMode'), ['program', 'model', 'hybrid']);
   assert.doesNotMatch(picker, /https?:|fetch\(|localStorage/);
-  for (const name of ['overview', ...themes, 'mode-program', 'mode-model', 'mode-hybrid', 'paper-card', 'mono-card']) {
+  for (const name of ['overview', ...themes, 'mode-program', 'mode-model', 'mode-hybrid', 'paper-card', 'mono-card', 'ribbon-card']) {
     const jpg = readFileSync(resolve(shared, 'assets/gallery', name + '.jpg'));
     assert.equal(jpg.readUInt16BE(0), 0xffd8, name);
     assert.equal(jpg.readUInt16BE(jpg.length - 2), 0xffd9, name);
@@ -93,7 +93,7 @@ test('panorama example is an ordered progression with one shared turning point',
 });
 
 // Opt in to the native smoke test; the CLI suite must not require Xcode.
-test('standalone renderer: all themes, switching, image-only ZIP and safe errors', {
+test('standalone Swift renderer: legacy themes, switching, image-only ZIP and safe errors', {
   skip: process.platform !== 'darwin' || process.env.AD_X_BREAKDOWN_RENDER !== '1',
 }, t => {
   const cwd = mkdtempSync(resolve(tmpdir(), 'ad-x-breakdown-'));

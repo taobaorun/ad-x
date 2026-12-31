@@ -149,6 +149,7 @@ Choose the argument independently of the layout. The six methods cover product d
 | ② `mono` | Trace a diagram and check source references on black |
 | ③ `folio` | Save individual blue and gold sheets with highlighted findings |
 | ④ [`panorama`](skills/ad-x-breakdown/references/panorama.md) | Follow a sequence along a continuous path |
+| ⑤ [`ribbon`](skills/ad-x-breakdown/templates/ribbon.json) | Read diagrams on warm xuan paper with a red-ribbon figure perched at the right end of the heading |
 
 The third choice is `renderMode`. Use `program` for precise offline drawing, `model` for complete image-model output, or `hybrid` for generated illustrations with local text and linework. See [visual production](skills/shared/visuals.md) for the host tool workflow and `--plan`. Choosing a mode in the gallery only prepares a prompt. An explicit model request never silently falls back to program art.
 
@@ -161,11 +162,13 @@ node skills/ad-x-breakdown/scripts/render.mjs skills/ad-x-breakdown/templates/mo
 open -a Preview "$work/issue/preview.jpg"
 ```
 
+Append `ribbon` to the command above to use the ink landscape cover and seated figure on the same diagram deck. The [ribbon example](skills/ad-x-breakdown/templates/ribbon.json) also shows how to illustrate two short paths. The new theme uses the shared Node renderer.
+
 The example writes a draft, a cover, ten 2160 × 2700 PNG cards, a preview and an image-only ZIP. Use `templates/folio.json` instead for two 1080 × 3200 sheets starting at 01. Append `folio` to the render command to reflow an existing diagram deck as standalone long pages. Use `templates/panorama.json` for seven 1536 × 4096 panels sliced from a single `panorama.png` master in reading order. Keep the input JSON for edits. Copy the consuming skill and the sibling `skills/shared/` resources together. Exclude node_modules and install on the destination machine. The Swift program renderer remains available for older macOS workflows.
 
 ## X Articles
 
-Use [ad-x-article](skills/ad-x-article/SKILL.md) for an editable long-form manuscript with inline illustrations. The [shared gallery](skills/shared/gallery.html) switches between Post and Article while preserving the approach, theme and rendering mode. Post uses standalone cards. Article keeps a continuous body with a separate landscape cover. Both use the same four themes and cross-platform renderer.
+Use [ad-x-article](skills/ad-x-article/SKILL.md) for an editable long-form manuscript with inline illustrations. The [shared gallery](skills/shared/gallery.html) switches between Post and Article while preserving the approach, theme and rendering mode. Post uses standalone cards. Article keeps a continuous body with a separate landscape cover. Both use the same five themes and cross-platform renderer.
 
 For Pi in this checkout, run `/skill:ad-x-article`. Use the shared package setup above and install Pandoc for Markdown conversion. Keep the two skill directories and `shared` together for the full gallery. These folders are independent of the CLI tarball. Article HTML and ToolKit integration remain self-contained.
 

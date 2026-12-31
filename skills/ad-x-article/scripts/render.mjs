@@ -101,7 +101,7 @@ async function build(input, dest, themeOverride) {
   const root = dirname(realpathSync(input));
   const spec = JSON.parse(readFileSync(input, 'utf8'));
   const theme = themeOverride ?? spec.theme ?? 'paper';
-  if (!['paper', 'mono', 'folio', 'panorama'].includes(theme)) throw new Error('Unknown theme');
+  if (!['paper', 'mono', 'folio', 'panorama', 'ribbon'].includes(theme)) throw new Error('Unknown theme');
   spec.theme = theme;
   const planning = dest === '--plan';
   const mode = spec.renderMode ?? 'program';
@@ -198,6 +198,7 @@ async function build(input, dest, themeOverride) {
   // the manuscript and preserve their order, including repeated references.
   const legacy =
     !spec.renderMode &&
+    theme !== 'ribbon' &&
     process.platform === 'darwin' &&
     existsSync(resolve(here, '../../ad-x-breakdown/scripts/render.swift'));
   let slots;

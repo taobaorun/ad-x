@@ -11,6 +11,7 @@ for (const face of ['Sans', 'Serif']) {
 export const palettes = {
   paper: ['#faf6ea', '#24221d', '#cc3925', '#615a4f', '#b7ac9c', '#fffdf8', '#fce7d9'],
   mono: ['#0c0c0f', '#f5f5f7', '#f5f5f7', '#babac4', '#57575f', '#202025', '#f5f5f7'],
+  ribbon: ['#fde8d3', '#191410', '#b21d0f', '#59483b', '#bba18b', '#fff4e4', '#ffe0cb'],
   blue: ['#e5f4ff', '#10182d', '#426998', '#364f6e', '#a5c6df', '#cce5f8', '#ffeb78'],
   gold: ['#fff4cc', '#10182d', '#987322', '#604d2e', '#e1c880', '#ffe895', '#ffdf46'],
   panorama: ['#000', '#fff', '#fff', '#bdbdbd', '#525252', '#161616', '#fff'],

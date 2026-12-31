@@ -25,7 +25,7 @@ Resolve the [shared gallery](../shared/gallery.html) in Article mode (`?format=a
 
 Choose `renderMode` separately: `program` for offline layout and diagrams, `model` for complete images, or `hybrid` for generated subjects with precise typesetting. Read [image production](../shared/visuals.md) before producing images. For model and hybrid use the host image tool for the planned slots. Preserve original screenshots and approved prose. Do not generate for copy or recommendations alone.
 
-Choose ① 暖白手册 (paper) for clear comparisons, ② 黑白扫描线 (mono) for dense technical flows, ③ 荧光笔长页 (folio) for highlighted findings, or ④ 连幅长卷 (panorama) for a path through related figures. Preserve explicit user choices. Without a preference, infer from reading needs and proceed. Numbers in a pending theme menu change only presentation. Keep the continuous manuscript in every theme.
+Choose ① 暖白手册 (paper) for clear comparisons, ② 黑白扫描线 (mono) for dense technical flows, ③ 荧光笔长页 (folio) for highlighted findings, ④ 连幅长卷 (panorama) for a path through related figures or ⑤ 水墨红绫 (ribbon) for quiet ink landscapes. For 红丝带火柴人 or 逃出算法风 use ribbon. The figure stands on a cliff on the cover and sits at the upper right of each generated figure with its feet hanging over the outer edge. Preserve explicit user choices. Without a preference, infer from reading needs and proceed. Numbers in a pending theme menu change only presentation. Keep the continuous manuscript in every theme.
 
 ## Deliver
 

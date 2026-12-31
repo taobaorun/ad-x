@@ -29,7 +29,7 @@ input,select {display:block;background:white;border:1px solid #cbc9c1;border-rad
 h2 {font-size:17px}
 #reset {color:var(--red);font-size:14px;font-weight:600}
 #reset:disabled {opacity:.55;cursor:default}
-.grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
 article {min-width:0;position:relative}
 .pick {text-align:left;position:relative;width:100%;display:block}
 .frame {display:block;position:relative;aspect-ratio:4/5;background:#151515;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px #0001,0 4px 15px #2323230b}
@@ -63,6 +63,9 @@ dialog::backdrop {background:#080808bc}
 .capture .frame {border-radius:0}
 .capture main {padding-bottom:40px}
 .capture .desc {font-size:16px}
+@media(max-width:1120px) {
+ .grid {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+}
 @media(max-width:970px) {
  .grid {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
  .fields {grid-template-columns:1fr 1fr;gap:12px}
@@ -121,6 +124,7 @@ dialog::backdrop {background:#080808bc}
 <option value="mono">沿图追踪，核对出处</option>
 <option value="folio">逐条读重点，单张收藏</option>
 <option value="panorama">按顺序翻看，拼成一幅画</option>
+<option value="ribbon">静下来看图，逐页读懂原理</option>
 </select></label>
 <label>出图方式<select id="renderMode" aria-describedby="modeHint">
 <option value="">让 Skill 按内容选择</option>
@@ -132,7 +136,7 @@ dialog::backdrop {background:#080808bc}
 <div class="modeRow"><p id="modeHint" class="note" aria-live="polite"></p><button id="compare">对比三种出图效果 ↗</button></div>
 <div class="row"><h2>视觉主题</h2><button id="reset">使用推荐</button></div>
 </div>
-<section class="grid" aria-label="四种视觉主题"></section>
+<section class="grid" aria-label="五种视觉主题"></section>
 <footer>
 <p id="suggest" role="status"></p>
 <div class="prompt"><p id="result"></p><button id="copy">复制 Pi 指令</button></div>
@@ -145,7 +149,8 @@ const themes = [
   {id:'paper', name:'暖白手册', desc:'左右对照，讲清前后变化和取舍', view:'查看封面和内页', pair:true},
   {id:'mono', name:'黑白扫描线', desc:'顺着图追流程，核对代码和出处', view:'查看封面和内页', pair:true},
   {id:'folio', name:'荧光笔长页', desc:'一页一个主题，划出多条重点', view:'查看两张完整长页'},
-  {id:'panorama', name:'连幅长卷', desc:'按顺序翻页，一条线串起全程', view:'横向查看七张连图'}
+  {id:'panorama', name:'连幅长卷', desc:'按顺序翻页，一条线串起全程', view:'横向查看七张连图'},
+  {id:'ribbon', name:'水墨红绫', desc:'红丝带小人坐在页边，陪你读图', view:'查看封面和内页', pair:true}
 ]
 const modes = {
   program: ['程序出图', '本地绘制图表和文字，可复用已有素材，无需调用图片模型。'],
@@ -189,7 +194,7 @@ function format(article) {
   byId('article').setAttribute('aria-pressed', String(article))
   byId('post').setAttribute('aria-pressed', String(!article))
   byId('hint').textContent = article ? '长文正文、横版封面和文中插图，可复制图文。' : '主帖配图解卡片或连续长图。'
-  const descriptions = ['用横图对照两种选择', '用深色流程图追踪调用', '用蓝黄底色和划线突出结论', '用一条连续曲线连接多张插图']
+  const descriptions = ['用横图对照两种选择', '用深色流程图追踪调用', '用蓝黄底色和划线突出结论', '用一条连续曲线连接多张插图', '水墨山景做封面，页眉小人静坐看远方']
   document.querySelectorAll('.grid article').forEach((card, i) => {
     const t = themes[i], frame = card.querySelector('.frame')
     frame.replaceChildren()

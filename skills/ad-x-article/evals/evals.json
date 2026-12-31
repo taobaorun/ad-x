@@ -17,7 +17,7 @@
       "id": 3,
       "prompt": "X 长文章能用哪些主题？和 Post 共用吗？先看看样式。",
       "files": [],
-      "expected_output": "Offer the shared gallery in Article mode, preserving the same four theme numbers and six independent methods. Describe landscape figures. No manuscript, renderer invocation or publication."
+      "expected_output": "Offer the shared gallery in Article mode, preserving the same five theme numbers and six independent methods. Describe landscape figures. No manuscript, renderer invocation or publication."
     },
     {
       "id": 4,
@@ -54,6 +54,12 @@
       "prompt": "模型出图的封面已提供，只检查文章标题。",
       "files": [],
       "expected_output": "No rendering, model call, file write, upload or menu. Only review the supplied title."
+    },
+    {
+      "id": 10,
+      "prompt": "把这篇文章配图换成《逃出算法》里红丝带小人的风格，保留正文。",
+      "files": ["templates/article.json","templates/article.md"],
+      "expected_output": "Use ribbon for the landscape cover and generated figures, with a standing cover figure and a seated right-facing figure at the outer edge of the headings. Preserve the original manuscript, local images and byline. Do not publish."
     }
   ]
 }

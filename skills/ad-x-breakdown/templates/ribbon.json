@@ -1,0 +1,107 @@
+{
+  "method": "engineering",
+  "renderMode": "program",
+  "theme": "ribbon",
+  "author": "TOM WU",
+  "series": "Room 源码图解",
+  "issue": "03",
+  "title": [
+    "Alma",
+    "Room"
+  ],
+  "subtitle": "多 Agent 协作架构",
+  "scope": "并发推理与任务调度",
+  "credit": "yetone/alma @ e5e84ba58 · server-go/internal/bots",
+  "post": "Alma Room 里，多个 Agent 可以同时思考。如果两个 Agent 同时写完，谁先开口？\n\n沿着群聊消息和后台任务两条路径，看看提交锁在什么时候起作用。",
+  "pages": [
+    {
+      "toc": "架构总览",
+      "tag": "SYSTEM ARCHITECTURE",
+      "title": "架构总览",
+      "lead": "对话和任务，分开调度",
+      "diagram": {
+        "kind": "lanes",
+        "rows": [
+          [
+            "群聊消息",
+            "并行推理",
+            "串行提交"
+          ],
+          [
+            "目标黑板",
+            "按依赖派发",
+            "回调写入"
+          ]
+        ],
+        "icons": [
+          [
+            "chat",
+            "parallel",
+            "submit"
+          ],
+          [
+            "board",
+            "tree",
+            "return"
+          ]
+        ]
+      },
+      "caption": "普通群聊不会自动生成任务图。",
+      "left": [
+        "群聊",
+        "成员可以同时思考，发言时依次提交。"
+      ],
+      "right": [
+        "任务",
+        "前置任务完成后，后续任务才能启动。"
+      ],
+      "takeaway": "两条路径共享房间状态。",
+      "source": "orchestrator.go:396,1233  ·  room_lanes.go:1531",
+      "test": "TestGroupRoomHasNoLead"
+    },
+    {
+      "toc": "发言提交",
+      "tag": "COMMIT GATE",
+      "title": "并行推理与串行提交",
+      "lead": "每个房间有一把提交锁，保护普通回复的检查和写入。",
+      "diagram": {
+        "kind": "branch",
+        "rows": [
+          [
+            "通过检查",
+            "写入房间"
+          ],
+          [
+            "过期或重复",
+            "退回或丢弃"
+          ],
+          [
+            "达到上限",
+            "丢弃草稿"
+          ]
+        ],
+        "hub": "*提交锁|重读房间记录"
+      },
+      "caption": "自用户上次发言起，已有 20 条 Bot 消息时，提交检查会丢弃草稿。",
+      "left": [
+        "锁内重新读取",
+        "模型在锁外生成草稿。",
+        "提交时拿锁，重读房间。",
+        "若用户或同伴在此期间",
+        "发言，草稿就会被退回。",
+        "复述同伴也会触发退回。"
+      ],
+      "right": [
+        "冲突后的处理",
+        "被退回（HELD）后释放",
+        "推理名额，退避、补读、",
+        "重写。允许退回 6 次，",
+        "再冲突就丢弃。后台任务",
+        "报告走独立的写入路径。"
+      ],
+      "takeaway": "锁保护发言顺序，不能回滚已执行的工具。",
+      "source": "room_lanes.go:1531,1676  ·  room_group.go:159",
+      "test": "TestRoomIdenticalRepliesPostOnce"
+    }
+  ]
+}

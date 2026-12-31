@@ -1,0 +1,74 @@
+skills/shared/renderer/modes.mjs
+  s_038010c21414ec::t_ce5e649894a28a 12,55,61-63,130,151-156
+skills/ad-x-breakdown/SKILL.md
+  s_038010c21414ec::t_e8a33769c9b5bd 3
+  s_038010c21414ec::t_3279e4fadff8b3 16,19,35,43-44,52
+skills/ad-x-article/scripts/render.mjs
+  s_038010c21414ec::t_ce5e649894a28a 104,201
+skills/shared/visuals.md
+  s_038010c21414ec::t_3279e4fadff8b3 31
+skills/ad-x-breakdown/references/selection.md
+  s_038010c21414ec::t_3279e4fadff8b3 3,15,27,41
+skills/ad-x-breakdown/templates/ribbon.json
+  s_038010c21414ec::t_cbff5737030223 1-14,16-107
+  s_038010c21414ec::t_e8a33769c9b5bd 15
+skills/ad-x-article/scripts/report.html
+  s_038010c21414ec::t_ce5e649894a28a 14
+skills/shared/renderer/layouts.mjs
+  s_038010c21414ec::t_909b0b4d40f033 5,15,54-64,66-67,71-74,86-100,192,194,227-234
+skills/ad-x-article/references/production.md
+  s_038010c21414ec::t_3279e4fadff8b3 18
+README.md
+  s_038010c21414ec::t_3279e4fadff8b3 152,165-166,171
+skills/shared/gallery.html
+  s_038010c21414ec::t_957f731f9e64bb 32,66-68,127,139,152-153,197
+skills/ad-x-breakdown/evals/evals.json
+  s_038010c21414ec::t_3279e4fadff8b3 74,90,123-128
+skills/shared/renderer/ribbon.mjs
+  s_038010c21414ec::t_957f731f9e64bb 10-20,32-36,59,61,65
+  s_038010c21414ec::t_0da0c3f5db0598 1-9,21-31,37-58,60,62-64,66-111
+skills/shared/renderer/canvas.mjs
+  s_038010c21414ec::t_957f731f9e64bb 14
+skills/ad-x-article/SKILL.md
+  s_038010c21414ec::t_3279e4fadff8b3 28
+skills/ad-x-breakdown/references/production.md
+  s_038010c21414ec::t_3279e4fadff8b3 3,39,45,72-77,80
+test/visuals.test.mjs
+  s_038010c21414ec::t_01873520a0ae33 163,177-198,200
+  s_038010c21414ec::t_d4ddf454338c04 160-162
+  s_038010c21414ec::t_c5f8c5bc5eecb8 164-166,174-176
+  s_038010c21414ec::t_5a7fe492b6d89c 199
+  s_038010c21414ec::t_bb850b895057d0 201-203
+skills/ad-x-article/evals/evals.json
+  s_038010c21414ec::t_3279e4fadff8b3 20,57-62
+test/article.test.mjs
+  s_038010c21414ec::t_6723d3c116b649 12,112,130
+test/breakdown.test.mjs
+  s_038010c21414ec::t_f28ff6b420b709 45,52,96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "afea55be514074c0e93e477cf11bc3ff65c611da",
+  "prompts": {},
+  "sessions": {
+    "s_038010c21414ec": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cd0a-3a7b-7ab3-8a2b-6eadf744b96d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "taobaorun <taobaorun@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_01873520a0ae33": 4,
+    "t_0da0c3f5db0598": 4,
+    "t_3279e4fadff8b3": 4,
+    "t_909b0b4d40f033": 4,
+    "t_957f731f9e64bb": 4,
+    "t_cbff5737030223": 4,
+    "t_ce5e649894a28a": 4,
+    "t_e8a33769c9b5bd": 4
+  }
+}

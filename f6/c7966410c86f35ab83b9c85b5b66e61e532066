@@ -1,0 +1,59 @@
+skills/ad-x-breakdown/templates/mosen.json
+  s_19c88e8e7f389c::t_e0a4bbf9d81515 4
+skills/shared/renderer/layouts.mjs
+  s_19c88e8e7f389c::t_b2a654f11041f0 5,15,54-56,66-67,71-72,86,88-89,192,194,227,234
+README.md
+  s_19c88e8e7f389c::t_47b1d41a0573fd 152,165
+skills/shared/visuals.md
+  s_19c88e8e7f389c::t_bee8563027a231 31
+test/visuals.test.mjs
+  s_19c88e8e7f389c::t_2be60a235bff98 31,147-148,150,165-166,169,171-177,208
+skills/ad-x-breakdown/references/selection.md
+  s_19c88e8e7f389c::t_0477b43f84c46c 27,41
+skills/ad-x-breakdown/evals/evals.json
+  s_19c88e8e7f389c::t_b9d5d0399c4636 126,128
+skills/shared/renderer/mosen.mjs
+  s_19c88e8e7f389c::t_5ba343a5109c9f 9-101
+skills/shared/gallery.html
+  s_19c88e8e7f389c::t_0214df9bddd095 127,153
+skills/shared/renderer/modes.mjs
+  s_19c88e8e7f389c::t_d2032bb6ce14e8 12,55,61,130,151
+skills/ad-x-article/references/production.md
+  s_19c88e8e7f389c::t_550538b2e71fdf 18
+skills/ad-x-breakdown/scripts/render.mjs
+  s_19c88e8e7f389c::t_dbfb812cf47965 10
+test/article.test.mjs
+  s_19c88e8e7f389c::t_cb5192cf4604a6 12,131-133
+skills/ad-x-breakdown/references/production.md
+  s_19c88e8e7f389c::t_f41a3b2af43d2a 3,39,72,74,80
+test/breakdown.test.mjs
+  s_19c88e8e7f389c::t_3d7364feadb2c5 45-46,53
+skills/shared/renderer/canvas.mjs
+  s_19c88e8e7f389c::t_b20f00925fa1e1 14
+skills/ad-x-article/SKILL.md
+  s_19c88e8e7f389c::t_8acbc4a871632d 28
+skills/ad-x-article/scripts/render.mjs
+  s_19c88e8e7f389c::t_00fc8f0c4adb58 103-105,202
+skills/ad-x-breakdown/SKILL.md
+  s_19c88e8e7f389c::t_99db4fab45707f 3,19,35,43,52
+skills/ad-x-article/evals/evals.json
+  s_19c88e8e7f389c::t_3fc8401200da8e 60,62
+skills/ad-x-article/scripts/report.html
+  s_19c88e8e7f389c::t_295e71a7dec283 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "f6c7966410c86f35ab83b9c85b5b66e61e532066",
+  "prompts": {},
+  "sessions": {
+    "s_19c88e8e7f389c": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2d182-c649-72f5-842f-03e48330866e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "taobaorun <taobaorun@gmail.com>"
+    }
+  }
+}

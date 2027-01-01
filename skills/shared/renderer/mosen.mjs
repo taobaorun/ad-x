@@ -6,7 +6,7 @@ const centered = { ...serif, align: 'center' };
 
 // Repeat a blank piece of sky. The same paper sits behind the type and the ink.
 async function paper(p, height) {
-  const painting = await asset('ribbon-cover');
+  const painting = await asset('mosen-cover');
   const { c } = p;
   for (let y = 0; y < height; y += 270) {
     for (let x = 0; x < 1080; x += 360) {
@@ -21,7 +21,7 @@ async function paper(p, height) {
   return painting;
 }
 
-export async function ribbonCover(p, s, d, art, wide = false) {
+export async function mosenCover(p, s, d, art, wide = false) {
   if (!Array.isArray(d.title) || d.title.length !== 2 || d.title.some(t => typeof t !== 'string' || !t.trim()))
     throw Error('Expected two cover title lines');
   const { c, text, picture } = p;
@@ -51,10 +51,10 @@ export async function ribbonCover(p, s, d, art, wide = false) {
   return p.canvas;
 }
 
-export async function ribbonHeading(p, title, i, art, wide = false) {
+export async function mosenHeading(p, title, i, art, wide = false) {
   const { c, text, line, ink, accent } = p;
   await paper(p, wide ? 570 : 1350);
-  const seat = await asset('ribbon-seat');
+  const seat = await asset('mosen-seat');
   // The ridge crosses the 349 × 274 painting at y=196. End the rule at its left edge.
   const k = wide ? 0.62 : 1.04;
   const x = 1080 - seat.width * k;
@@ -70,11 +70,11 @@ export async function ribbonHeading(p, title, i, art, wide = false) {
   if (art) p.picture(art, x - reserve, center - reserve / 2, reserve - 12, reserve);
 }
 
-export async function ribbonFooter(p, s, d, i) {
+export async function mosenFooter(p, s, d, i) {
   const { text, c, muted } = p;
   c.save();
   c.globalAlpha = 0.54;
-  c.drawImage(await asset('ribbon-hills'), 0, 1216, 1080, 134);
+  c.drawImage(await asset('mosen-hills'), 0, 1216, 1080, 134);
   c.restore();
   text(s.credit, 55, 1241, 818, 22, { color: muted, bold: false, min: 16 });
   text(d.source, 55, 1277, 818, 23, { bold: false, min: 17 });
@@ -83,7 +83,7 @@ export async function ribbonFooter(p, s, d, i) {
 }
 
 // Optional illustrations on two short parallel paths. Never infer icons from the subject.
-export async function ribbonLanes(p, d) {
+export async function mosenLanes(p, d) {
   const { rows, icons, kind } = d.diagram;
   const notes = [d.left, d.right];
   if (kind !== 'lanes' || !Array.isArray(rows) || rows.length !== 2 ||
@@ -91,14 +91,14 @@ export async function ribbonLanes(p, d) {
       ![...rows, ...icons].every(row => Array.isArray(row) && row.length === 3) ||
       !notes.every(row => Array.isArray(row) && row.length === 2))
     throw Error('Illustrated lanes need two rows of three labels and icons, and two short notes');
-  const atlas = await asset('ribbon-icons');
+  const atlas = await asset('mosen-icons');
   const names = ['chat', 'parallel', 'submit', 'board', 'tree', 'return'];
   const { text, c, arrow, accent, ink } = p;
   rows.forEach((row, j) => {
     const y = 445 + j * 305;
     row.forEach((label, k) => {
       const icon = names.indexOf(icons[j][k]);
-      if (icon < 0 || typeof label !== 'string' || label.includes('|')) throw Error('Invalid ribbon lane');
+      if (icon < 0 || typeof label !== 'string' || label.includes('|')) throw Error('Invalid mosen lane');
       const x = 204 + k * 336;
       c.drawImage(atlas, (icon % 3) * 156, Math.floor(icon / 3) * 128, 156, 128, x - 89, y - 73, 178, 146);
       if (k > 0) arrow(x - 211, y, x - 125, y);

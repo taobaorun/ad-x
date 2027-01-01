@@ -24,7 +24,7 @@ First infer the argument from the reader's question. Then decide how evidence wi
 | ② 黑白扫描线 · mono | Trace a diagram with dense identifiers, precise references or test names | High-contrast diagrams, source labels and the AD mascot |
 | ③ 荧光笔长页 · folio | Skim several independent ideas about one subject, or save one sheet per subject | Portrait or object, three quick facts, numbered notes and highlighted conclusions |
 | ④ 连幅长卷 · panorama | Follow a series left to right, with meaningful handoffs or a visual turning point | Ordered panels sharing a single path, with next-step navigation |
-| ⑤ 水墨红绫 · ribbon | Read an illustrated explanation at a quieter pace, or use the red-ribbon figure from 《逃出算法》 | A still figure watches a paper plane on the cover and sits facing outward on the right edge of each heading |
+| ⑤ 墨生 · mosen | Read an illustrated explanation at a quieter pace, or use the red-ribbon figure from 《逃出算法》 | A still figure watches a paper plane on the cover and sits facing outward on the right edge of each heading |
 
 If several signals fit, prefer the user's required viewing format first. A timeline can be a single reference sheet. A list of seven items does not imply a continuous story. Black alone does not imply a panorama. With no visual clues prefer ① for a simple comparison or general explainer and ② for dense code tracing. Explain the deciding evidence, without assigning every product or engineering topic a fixed theme.
 
@@ -38,7 +38,7 @@ For a system architecture with multiple calls and source locators, a natural rep
 >
 > ① 暖白手册 · 左右对照　② 黑白扫描线 · 追踪调用
 > ③ 荧光笔长页 · 分点查阅　④ 连幅长卷 · 连续翻看
-> ⑤ 水墨红绫 · 静静读图
+> ⑤ 墨生 · 静静读图
 >
 > 回复编号，或说「按推荐来」。换主题会保留架构视角。
 

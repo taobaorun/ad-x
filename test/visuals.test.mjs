@@ -28,7 +28,7 @@ const run = (cli, dir, spec, out) => {
 };
 
 test('prompt planning honors independent mode and slots without exposing working notes', () => {
-  for (const theme of ['mono', 'paper', 'panorama', 'folio', 'ribbon']) {
+  for (const theme of ['mono', 'paper', 'panorama', 'folio', 'mosen']) {
     const spec = example(theme);
     (spec.steps ?? spec.sheets ?? spec.pages)[0].evidence = 'do-not-share';
     const slots = postSlots(spec);
@@ -144,10 +144,10 @@ test('Article modes share the same HTML body, copy controls and original local m
   assert.deepEqual(readFileSync(join(dir, 'mixed/body.txt')), readFileSync(join(dir, 'model/body.txt')));
 });
 
-test('ribbon uses a quiet cover and outward-facing figure in both formats', () => {
-  const deck = example('ribbon');
+test('mosen uses a quiet cover and outward-facing figure in both formats', () => {
+  const deck = example('mosen');
   const article = read('skills/ad-x-article/templates/article.json');
-  article.theme = 'ribbon';
+  article.theme = 'mosen';
   const formats = [
     [deck, postSlots(deck)],
     [article, articleSlots(article, ['gap', 'save'])],
@@ -162,13 +162,19 @@ test('ribbon uses a quiet cover and outward-facing figure in both formats', () =
     assert.equal(art.transparent, true);
   }
   assert.doesNotMatch(JSON.stringify(formats[0][1][0].data), /"index"|"hero"/);
-  assert.throws(() => postSlots({ ...example('folio'), theme: 'ribbon' }), /compatible layout/);
-  assert.throws(() => postSlots({ ...example('panorama'), theme: 'ribbon' }), /compatible layout/);
+  assert.throws(() => postSlots({ ...example('folio'), theme: 'mosen' }), /compatible layout/);
+  assert.throws(() => postSlots({ ...example('panorama'), theme: 'mosen' }), /compatible layout/);
 });
 
-test('ribbon draws illustrated and ordinary pages, preserves the seated pose and validates the icon list', native, async (t) => {
+test('legacy Post drafts produce the same plan as mosen', (t) => {
   const dir = work(t);
-  const spec = example('ribbon');
+  const spec = { ...example('mosen'), renderMode: 'model' };
+  assert.equal(run(post, dir, { ...spec, theme: 'ribbon' }, '--plan'), run(post, dir, spec, '--plan'));
+});
+
+test('mosen draws illustrated and ordinary pages, preserves the seated pose and validates the icon list', native, async (t) => {
+  const dir = work(t);
+  const spec = example('mosen');
   run(post, dir, spec, 'deck');
   const { bitmap } = await import('../skills/shared/renderer/canvas.mjs');
   const { createRequire } = await import('node:module');
@@ -199,6 +205,6 @@ test('ribbon draws illustrated and ordinary pages, preserves the seated pose and
     }
   }
   spec.pages[0].diagram.icons[0][0] = 'unknown';
-  assert.throws(() => run(post, dir, spec, 'invalid'), /Invalid ribbon lane/);
+  assert.throws(() => run(post, dir, spec, 'invalid'), /Invalid mosen lane/);
   assert.ok(!existsSync(join(dir, 'invalid')));
 });

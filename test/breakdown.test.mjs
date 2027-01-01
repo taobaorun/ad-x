@@ -42,14 +42,15 @@ test('ad-x-breakdown is portable and includes worked issues and editorial scenar
 test('the offline picker ships all theme previews separately from the editorial methods', () => {
   const picker = read('../shared/gallery.html');
   const methods = ['product', 'engineering', 'self-check', 'ideas', 'evolution', 'tutorial'];
-  const themes = [...decks, 'folio', 'panorama', 'ribbon'];
+  const themes = [...decks, 'folio', 'panorama', 'mosen'];
+  assert.match(picker, /id:'mosen', name:'墨生'/);
   const options = id => [...picker.split('<select id="' + id + '"')[1].split('</select>')[0]
     .matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(options('method'), methods);
   assert.deepEqual(options('reading'), themes);
   assert.deepEqual(options('renderMode'), ['program', 'model', 'hybrid']);
   assert.doesNotMatch(picker, /https?:|fetch\(|localStorage/);
-  for (const name of ['overview', ...themes, 'mode-program', 'mode-model', 'mode-hybrid', 'paper-card', 'mono-card', 'ribbon-card']) {
+  for (const name of ['overview', ...themes, 'mode-program', 'mode-model', 'mode-hybrid', 'paper-card', 'mono-card', 'mosen-card']) {
     const jpg = readFileSync(resolve(shared, 'assets/gallery', name + '.jpg'));
     assert.equal(jpg.readUInt16BE(0), 0xffd8, name);
     assert.equal(jpg.readUInt16BE(jpg.length - 2), 0xffd9, name);

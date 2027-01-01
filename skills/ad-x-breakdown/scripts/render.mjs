@@ -7,6 +7,7 @@ try {
   if (!input || !output || rest.length) throw Error('node render.mjs ISSUE.json NEW_DIR|--plan [theme]');
   const spec = JSON.parse(readFileSync(input, 'utf8'));
   if (theme) spec.theme = theme;
+  if (spec.theme === 'ribbon') spec.theme = 'mosen';
   const mode = modeOf(spec);
   if (output === '--plan') console.log(JSON.stringify(plan(spec, postSlots(spec)), null, 2));
   else {

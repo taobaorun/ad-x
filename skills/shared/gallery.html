@@ -124,7 +124,7 @@ dialog::backdrop {background:#080808bc}
 <option value="mono">沿图追踪，核对出处</option>
 <option value="folio">逐条读重点，单张收藏</option>
 <option value="panorama">按顺序翻看，拼成一幅画</option>
-<option value="ribbon">静下来看图，逐页读懂原理</option>
+<option value="mosen">静下来看图，逐页读懂原理</option>
 </select></label>
 <label>出图方式<select id="renderMode" aria-describedby="modeHint">
 <option value="">让 Skill 按内容选择</option>
@@ -150,7 +150,7 @@ const themes = [
   {id:'mono', name:'黑白扫描线', desc:'顺着图追流程，核对代码和出处', view:'查看封面和内页', pair:true},
   {id:'folio', name:'荧光笔长页', desc:'一页一个主题，划出多条重点', view:'查看两张完整长页'},
   {id:'panorama', name:'连幅长卷', desc:'按顺序翻页，一条线串起全程', view:'横向查看七张连图'},
-  {id:'ribbon', name:'水墨红绫', desc:'红丝带小人坐在页边，陪你读图', view:'查看封面和内页', pair:true}
+  {id:'mosen', name:'墨生', desc:'红丝带小人坐在页边，陪你读图', view:'查看封面和内页', pair:true}
 ]
 const modes = {
   program: ['程序出图', '本地绘制图表和文字，可复用已有素材，无需调用图片模型。'],

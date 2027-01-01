@@ -9,7 +9,7 @@ import { runInNewContext } from 'node:vm';
 const root = resolve('skills/ad-x-article');
 const script = join(root, 'scripts/render.mjs');
 const read = file => readFileSync(file, 'utf8');
-const themes = ['paper', 'mono', 'folio', 'panorama', 'ribbon'];
+const themes = ['paper', 'mono', 'folio', 'panorama', 'mosen'];
 const hasPandoc = spawnSync('pandoc', ['--version']).status === 0;
 const hasZip = spawnSync('zip', ['-v']).status === 0;
 function workspace(t) {
@@ -128,6 +128,9 @@ test('one article renders all shared themes without changing the manuscript', {
     }
   }
   assert.equal(covers.size, themes.length);
+  run([join(root,'templates/article.json'), 'legacy', 'ribbon'], cwd);
+  assert.ok(read(join(cwd,'legacy/article.html')).includes('data-theme="mosen"'));
+  assert.deepEqual(readFileSync(join(cwd,'legacy/images/00.png')), readFileSync(join(cwd,'mosen/images/00.png')));
 });
 
 test('X paste batches join adjacent text, keep every image and locate the preceding text', () => {

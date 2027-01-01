@@ -57,9 +57,9 @@
     },
     {
       "id": 10,
-      "prompt": "把这篇文章配图换成《逃出算法》里红丝带小人的风格，保留正文。",
+      "prompt": "把这篇文章配图换成 mosen，就是《逃出算法》里红丝带小人的风格，保留正文。",
       "files": ["templates/article.json","templates/article.md"],
-      "expected_output": "Use ribbon for the landscape cover and generated figures, with a standing cover figure and a seated right-facing figure at the outer edge of the headings. Preserve the original manuscript, local images and byline. Do not publish."
+      "expected_output": "Use mosen for the landscape cover and generated figures, with a standing cover figure and a seated right-facing figure at the outer edge of the headings. Preserve the original manuscript, local images and byline. Do not publish."
     }
   ]
 }

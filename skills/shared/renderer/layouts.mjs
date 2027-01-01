@@ -2,7 +2,7 @@ import { surface, asset, bitmap } from './canvas.mjs';
 import { num, localAsset } from './modes.mjs';
 import { diagram } from './diagram.mjs';
 import { route } from './panorama.mjs';
-import { ribbonCover, ribbonHeading, ribbonLanes, ribbonFooter } from './ribbon.mjs';
+import { mosenCover, mosenHeading, mosenLanes, mosenFooter } from './mosen.mjs';
 
 function heading(p, s, y, art) {
   p.text(s.author + '   /   ' + s.series, 60, y, 685, 29);
@@ -12,7 +12,7 @@ function heading(p, s, y, art) {
 
 export async function cover(s, art, root) {
   const p = surface(s.theme, 1080, 1350, 2);
-  if (s.theme === 'ribbon') return ribbonCover(p, s, s, art);
+  if (s.theme === 'mosen') return mosenCover(p, s, s, art);
   const { text, line, accent, ink, dark, face, muted } = p;
   heading(p, s, 58, 'VOL. ' + s.issue);
   const split = dark || art;
@@ -51,9 +51,9 @@ export async function cover(s, art, root) {
 export async function card(s, d, i, art, root) {
   const p = surface(s.theme, 1080, 1350, 2);
   const { text, line, ink, accent, muted, face, dark } = p;
-  const ribbon = s.theme === 'ribbon';
-  if (ribbon) {
-    await ribbonHeading(p, d.title, i, art);
+  const mosen = s.theme === 'mosen';
+  if (mosen) {
+    await mosenHeading(p, d.title, i, art);
     text(d.lead, 60, 302, 960, 54, { family: face, min: 22 });
   } else {
     heading(p, s, 56, num(i) + ' / ' + num(s.pages.length));
@@ -63,13 +63,13 @@ export async function card(s, d, i, art, root) {
     text(d.title, 220, 164, w, 63, { family: face, min: 34 });
     p.paragraph(d.lead, 221, 221, w, 77, 31, 23, 'Sans', muted);
   }
-  if (ribbon && d.diagram?.icons) await ribbonLanes(p, d);
-  else await cardBody(p, d, root, ribbon);
+  if (mosen && d.diagram?.icons) await mosenLanes(p, d);
+  else await cardBody(p, d, root, mosen);
   line(58, 1060, 1022, 1060, ink);
   text(d.tag, 540, 1104, 959, 26, { align: 'center', color: accent });
   text(d.takeaway, 540, 1170, 962, 46, { family: face, align: 'center', min: 31 });
-  if (ribbon) {
-    await ribbonFooter(p, s, d, i);
+  if (mosen) {
+    await mosenFooter(p, s, d, i);
     return p.canvas;
   }
   line(60, 1232, 1020, 1232);
@@ -83,10 +83,10 @@ export async function card(s, d, i, art, root) {
   return p.canvas;
 }
 
-async function cardBody(p, d, root, ribbon) {
+async function cardBody(p, d, root, mosen) {
   const { text, line, ink, accent, muted, face } = p;
-  await diagram(p, d.diagram, ribbon ? 491 : 462, root);
-  text(d.caption, 540, ribbon ? 656 : 646, 960, 28, { align: 'center', bold: false, color: muted, min: 22 });
+  await diagram(p, d.diagram, mosen ? 491 : 462, root);
+  text(d.caption, 540, mosen ? 656 : 646, 960, 28, { align: 'center', bold: false, color: muted, min: 22 });
   line(58, 692, 1022, 692, ink);
   line(539, 719, 539, 1025);
   for (const [col, parts] of [d.left, d.right].entries()) {
@@ -189,9 +189,9 @@ export async function article(s, slot, index, total, art) {
     2,
   );
   const { c, ink, dark, accent, face, line, text, box, picture } = p;
-  const ribbon = s.theme === 'ribbon';
+  const mosen = s.theme === 'mosen';
   if (cover) {
-    if (ribbon) return ribbonCover(p, s, d, art, true);
+    if (mosen) return mosenCover(p, s, d, art, true);
     if (!Array.isArray(d.title) || d.title.length !== 2) throw Error('Expected two cover title lines');
     heading(p, s, 44, s.series === s.author ? 'ARTICLE' : 'X ARTICLE');
     const split = art || dark || folio || d.labels;
@@ -224,14 +224,14 @@ export async function article(s, slot, index, total, art) {
     line(60, 330, 1020, 330);
     text(d.subtitle, 65, 376, 947, 34, { family: face, mark: folio });
   } else {
-    if (ribbon) await ribbonHeading(p, d.title, index, art, true);
+    if (mosen) await mosenHeading(p, d.title, index, art, true);
     else {
       text(num(index), 57, 66, 111, 52, { color: accent, family: face });
       text(d.title, 164, 66, art ? 698 : 852, 49, { family: face, min: 31 });
       if (art) picture(art, 871, 5, 150, 111);
       line(60, 121, 1020, 121);
     }
-    await diagram(p, d.diagram, strip ? 273 : ribbon ? 312 : 294);
+    await diagram(p, d.diagram, strip ? 273 : mosen ? 312 : 294);
     if (strip) {
       c.save();
       c.translate(0, 437);

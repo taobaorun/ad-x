@@ -123,9 +123,9 @@
     },
     {
       "id": 21,
-      "prompt": "只换成⑤。封面安静一点，红丝带小人坐在内页顶端，朝右，脚在页面外侧。原稿别改。",
+      "prompt": "只换成⑤ 墨生。封面安静一点，红丝带小人坐在内页顶端，朝右，脚在页面外侧。原稿别改。",
       "files": ["templates/mono.json"],
-      "expected_output": "Use ribbon on the existing engineering deck in a fresh output folder. Check the still cover figure and the seated figure facing right at the end of every heading, both feet in the outer margin. Preserve order, text, evidence and original files. No new model call or publishing."
+      "expected_output": "Use mosen on the existing engineering deck in a fresh output folder. Check the still cover figure and the seated figure facing right at the end of every heading, both feet in the outer margin. Preserve order, text, evidence and original files. No new model call or publishing."
     }
   ]
 }
